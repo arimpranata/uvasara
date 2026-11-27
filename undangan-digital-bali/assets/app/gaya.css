@@ -1,0 +1,116 @@
+/* Gaya desain tambahan: Doodle, Storybook, Retro/Y2K, Cinematic, Anime/Pop, Boarding Pass.
+   Memakai kait undangan yang sama (.udb-sec, .udb-h, .udb-card, .udb-btn, .udb-portrait, ...) dan warna palet --udb-*. */
+
+@font-face{font-family:'Caveat';font-weight:700;font-display:swap;src:url(../fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(../fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Press Start 2P';font-weight:400;font-display:swap;src:url(../fonts/press-start-2p-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(../fonts/space-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(../fonts/space-mono-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(../fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+
+/* ================= 1. DOODLE / HAND-DRAWN (Gen-Z) ================= */
+[data-style=doodle] body{background:#fffdf7}
+[data-style=doodle] .udb-sec--light{background-color:#fffdf7!important;background-image:linear-gradient(rgb(var(--udb-accent)/.09) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--udb-accent)/.06) 1px,transparent 1px)!important;background-size:26px 26px!important;border-top:0!important}
+[data-style=doodle] .udb-sec--light::after{content:"";position:absolute;right:14px;top:22px;width:70px;height:70px;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' fill='none' stroke='%23222' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35 8l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z'/%3E%3Cpath d='M10 58c6-4 9 4 15 0s9 4 15 0'/%3E%3Ccircle cx='60' cy='52' r='3'/%3E%3C/svg%3E") no-repeat center/contain}
+[data-style=doodle] .udb-sec--light:nth-of-type(2n)::after{left:14px;right:auto;transform:rotate(-12deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' fill='none' stroke='%23222' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M35 58C14 44 10 30 18 22c6-6 14-3 17 4 3-7 11-10 17-4 8 8 4 22-17 36z'/%3E%3Cpath d='M8 14l6 6M14 8l-1 8M60 12l-5 5'/%3E%3C/svg%3E")}
+[data-style=doodle] .udb-h{font-family:'Caveat',cursive!important;font-weight:700!important;font-size:clamp(2.4rem,11vw,3.6rem)!important;line-height:1!important;letter-spacing:0!important;transform:rotate(-1.5deg);display:inline-block;text-decoration:underline wavy rgb(var(--udb-accent));text-decoration-thickness:2px;text-underline-offset:10px}
+[data-style=doodle] .udb-card{background:#fff!important;border:2.5px solid rgb(var(--udb-ink))!important;border-radius:255px 18px 225px 18px/18px 225px 18px 255px!important;box-shadow:5px 6px 0 rgb(var(--udb-ink))!important;transform:rotate(-.6deg);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-style=doodle] .udb-sec--dark .udb-card{background:rgb(var(--udb-ink)/.4)!important;border-color:#fff!important;box-shadow:5px 6px 0 rgb(var(--udb-accent-light))!important}
+[data-style=doodle] .udb-btn{border:2.5px solid rgb(var(--udb-ink))!important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px!important;box-shadow:3px 4px 0 rgb(var(--udb-ink))!important;font-family:'Caveat',cursive!important;font-size:1.35rem!important;letter-spacing:.02em!important;text-transform:none!important;transition:transform .15s}
+[data-style=doodle] .udb-btn:hover{transform:rotate(-2deg) scale(1.03)}
+[data-style=doodle] .udb-portrait{border:3px dashed rgb(var(--udb-ink))!important;border-radius:48% 52% 45% 55%/55% 45% 55% 45%!important;padding:5px!important}
+[data-style=doodle] .udb-rule{height:12px!important;width:110px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 12' fill='none' stroke='%23b4486e' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M3 7c8-6 14 6 22 0s14 6 22 0 14 6 22 0 14 6 22 0 10 4 16 0'/%3E%3C/svg%3E") center/contain no-repeat!important}
+[data-style=doodle] .udb-ring,[data-style=doodle] .udb-ring-spin{border-style:dashed!important;border-width:2.5px!important}
+[data-style=doodle] .udb-family__label span{font-family:'Caveat',cursive;font-size:1.3em;background:rgb(var(--udb-accent-light));padding:0 .4em;transform:rotate(-2deg);display:inline-block}
+
+/* ================= 2. STORYBOOK / BUKU CERITA ================= */
+[data-style=storybook] body{background:#efe3c8 radial-gradient(circle at 20% 10%,rgba(255,255,255,.5),transparent 40%);counter-reset:halaman}
+[data-style=storybook] .udb-sec--light{background:#fffaf0!important;border-top:0!important;margin:18px 12px!important;border-radius:6px 18px 18px 6px;box-shadow:inset 18px 0 22px -18px rgba(80,50,20,.45),0 14px 30px -18px rgba(80,50,20,.5);counter-increment:halaman;width:auto!important}
+[data-style=storybook] .udb-sec--light::after{content:"~ " counter(halaman) " ~";position:absolute;left:0;right:0;bottom:12px;text-align:center;font:italic 500 14px 'Cormorant Garamond',Georgia,serif;color:rgb(var(--udb-accent)/.8);pointer-events:none}
+[data-style=storybook] .udb-sec--light>*:first-child{margin-top:4px}
+[data-style=storybook] .udb-h{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic;font-weight:600!important;letter-spacing:.01em}
+[data-style=storybook] [data-gaya-inisial]::first-letter{float:left;font:600 3.4em/.8 'Cormorant Garamond',Georgia,serif;color:rgb(var(--udb-accent));margin:.08em .1em 0 0;padding:.06em .12em;border:1px solid rgb(var(--udb-accent)/.5);background:rgb(var(--udb-accent-soft))}
+[data-style=storybook] .udb-card{background:#fffdf6!important;border:1px solid rgb(var(--udb-accent)/.5)!important;outline:1px solid rgb(var(--udb-accent)/.35);outline-offset:-7px;border-radius:4px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-style=storybook] .udb-sec--dark .udb-card{background:rgb(var(--udb-ink)/.35)!important}
+[data-style=storybook] .udb-btn{border-radius:4px!important;font-family:'Cormorant Garamond',Georgia,serif!important;font-size:1.05rem!important;font-style:italic;letter-spacing:.04em!important;text-transform:none!important;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+[data-style=storybook] .udb-portrait{border-radius:50% 50% 8px 8px!important;border:3px double rgb(var(--udb-accent))!important}
+[data-style=storybook] .udb-rule{width:120px!important;height:16px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' fill='none' stroke='%238e6730' stroke-width='1.4'%3E%3Cpath d='M2 8h44M74 8h44'/%3E%3Cpath d='M60 2c-6 6-6 6 0 12 6-6 6-6 0-12z'/%3E%3Ccircle cx='50' cy='8' r='2'/%3E%3Ccircle cx='70' cy='8' r='2'/%3E%3C/svg%3E") center/contain no-repeat!important}
+[data-style=storybook] [data-gaya-hal]{transform-origin:left center;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
+[data-style=storybook] [data-gaya-hal="0"]{opacity:0;transform:perspective(1200px) rotateY(-22deg)}
+[data-style=storybook] [data-gaya-hal="1"]{opacity:1;transform:none}
+
+/* ================= 3. RETRO 90-AN & Y2K ================= */
+[data-style=retro] body{background:#e9e4ff}
+[data-style=retro] body::after{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px)}
+[data-style=retro] .udb-sec--light{background:linear-gradient(160deg,#f3e9ff 0%,#dff7ff 50%,#fff1f8 100%)!important;border-top:0!important}
+[data-style=retro] .udb-h{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.02em!important;background:linear-gradient(180deg,#fff 0%,#bfc6d6 45%,#5d6578 50%,#e9edf5 75%,#8a93a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(2px 2px 0 rgb(var(--udb-accent))) drop-shadow(0 0 6px rgba(127,231,242,.6))}
+[data-style=retro] .udb-card{position:relative;background:#f4f4f4!important;color:#1a1a1a!important;border-radius:0!important;border:2px solid!important;border-color:#fff #555 #555 #fff!important;box-shadow:2px 2px 0 #000!important;padding-top:44px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-style=retro] .udb-card::before{content:"undangan.exe";position:absolute;left:3px;right:3px;top:3px;height:26px;display:flex;align-items:center;padding:0 10px;background:linear-gradient(90deg,#000080,rgb(var(--udb-accent)));color:#fff;font:400 9px/1 'Press Start 2P',monospace;letter-spacing:.04em;text-align:left}
+[data-style=retro] .udb-card::after{content:"_ □ ×";position:absolute;right:10px;top:9px;color:#fff;font:700 12px/1 system-ui,sans-serif;letter-spacing:.3em}
+[data-style=retro] .udb-card *{color:inherit}
+[data-style=retro] .udb-btn{border-radius:0!important;background:#dcdcdc!important;color:#111!important;border:2px solid!important;border-color:#fff #444 #444 #fff!important;box-shadow:1px 1px 0 #000!important;font:400 10px/1.4 'Press Start 2P',monospace!important;letter-spacing:.02em!important;text-transform:uppercase}
+[data-style=retro] .udb-btn:active{border-color:#444 #fff #fff #444!important}
+[data-style=retro] .udb-btn--cover{background:rgb(var(--udb-accent))!important;color:#fff!important}
+[data-style=retro] .udb-portrait{border-radius:14px!important;border:6px solid #2b2b2b!important;box-shadow:0 0 0 3px #bdbdbd,0 0 18px rgba(127,231,242,.7)!important}
+[data-style=retro] .udb-rule{height:8px!important;width:120px!important;background:repeating-linear-gradient(90deg,rgb(var(--udb-accent)) 0 8px,transparent 8px 12px,#7fe7f2 12px 20px,transparent 20px 24px)!important}
+[data-style=retro] .udb-family__label span{font:400 10px/1.6 'Press Start 2P',monospace;letter-spacing:.04em}
+
+/* ================= 4. CINEMATIC / MOVIE POSTER ================= */
+[data-style=cinematic] body{background:#09090b}
+[data-style=cinematic] body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:none;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:udbGrain .5s steps(4) infinite}
+@keyframes udbGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+[data-style=cinematic] .udb-sec--light{background:#0e0e11!important;color:#e9e5dc!important;border-top:1px solid #1d1d22!important}
+[data-style=cinematic] .udb-sec--light :is(p,span,div,li,small,h3,h4,td,th,label,dt,dd){color:#d8d3c8!important}
+[data-style=cinematic] .udb-h{font-family:'Bebas Neue',Impact,sans-serif!important;font-weight:400!important;font-size:clamp(2.6rem,13vw,4.4rem)!important;line-height:.95!important;letter-spacing:.06em!important;text-transform:uppercase;color:#f4f1ea!important;text-shadow:0 0 30px rgb(var(--udb-accent)/.45)}
+[data-style=cinematic] .udb-hero,[data-style=cinematic] .udb-cover{box-shadow:inset 0 9vh 0 #000,inset 0 -9vh 0 #000}
+[data-style=cinematic] .udb-hero .udb-h::before{content:"NOW SHOWING";display:block;margin-bottom:.4em;font:400 .26em/1 'Bebas Neue',sans-serif;letter-spacing:.5em;color:rgb(var(--udb-accent-light))}
+[data-style=cinematic] .udb-card{background:linear-gradient(180deg,#16161b,#0d0d10)!important;border:1px solid rgb(var(--udb-gild)/.45)!important;border-radius:2px!important;box-shadow:0 30px 50px -30px #000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-style=cinematic] .udb-btn{border-radius:2px!important;font-family:'Bebas Neue',sans-serif!important;font-size:1.25rem!important;letter-spacing:.2em!important;background:rgb(var(--udb-accent))!important;color:#fff!important;box-shadow:0 0 22px rgb(var(--udb-accent)/.5)!important}
+[data-style=cinematic] .udb-portrait{border-radius:2px!important;border:0!important;box-shadow:0 0 0 1px rgb(var(--udb-gild)/.6),0 25px 40px -20px #000!important;filter:contrast(1.05) saturate(.9)}
+[data-style=cinematic] .udb-rule{width:140px!important;height:1px!important;background:linear-gradient(90deg,transparent,rgb(var(--udb-gild)),transparent)!important}
+[data-style=cinematic] .udb-family__label span{font:400 1.05em 'Bebas Neue',sans-serif;letter-spacing:.35em;color:rgb(var(--udb-accent-light))!important}
+[data-style=cinematic] .udb-family{text-transform:uppercase;letter-spacing:.12em}
+
+/* ================= 5. JAPANESE / ANIME / POP CULTURE ================= */
+[data-style=anime] body{background:#fff}
+[data-style=anime] .udb-sec--light{background-color:#fff!important;background-image:radial-gradient(rgb(var(--udb-accent)/.16) 1.6px,transparent 2px)!important;background-size:12px 12px!important;border-top:3px solid #111!important}
+[data-style=anime] .udb-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.14;mix-blend-mode:soft-light;background:repeating-conic-gradient(from 0deg at 50% 55%,#fff 0 1.2deg,transparent 1.2deg 6deg)}
+[data-style=anime] .udb-h{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.01em!important;color:#fff!important;-webkit-text-stroke:2.5px #111;paint-order:stroke fill;text-shadow:4px 4px 0 rgb(var(--udb-accent)),6px 6px 0 #111;font-size:clamp(2.2rem,10vw,3.4rem)!important}
+[data-style=anime] .udb-sec--light .udb-h::after{content:" ✦";-webkit-text-stroke:0;color:rgb(var(--udb-accent));text-shadow:none;font-size:.6em;vertical-align:top}
+[data-style=anime] .udb-card{background:#fff!important;color:#111!important;border:3px solid #111!important;border-radius:6px!important;box-shadow:7px 7px 0 #111!important;transform:skewY(-1deg);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-style=anime] .udb-card *{color:inherit}
+[data-style=anime] .udb-card>*{transform:skewY(1deg)}
+[data-style=anime] .udb-btn{border:3px solid #111!important;border-radius:999px!important;box-shadow:4px 4px 0 #111!important;font-family:'Fredoka',system-ui,sans-serif!important;font-size:1rem!important;letter-spacing:.04em!important;transition:transform .12s}
+[data-style=anime] .udb-btn:hover{transform:translate(-2px,-2px)}
+[data-style=anime] .udb-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111!important}
+[data-style=anime] .udb-portrait{border-radius:50%!important;border:4px solid #111!important;box-shadow:0 0 0 6px rgb(var(--udb-accent-light)),0 0 0 9px #111!important;padding:0!important}
+[data-style=anime] .udb-rule{width:110px!important;height:10px!important;background:linear-gradient(-45deg,transparent 33%,#111 33% 66%,transparent 66%) 0 0/10px 10px repeat-x!important}
+[data-style=anime] .udb-family__label span{background:#111;color:#fff!important;padding:.15em .6em;border-radius:3px;font-family:'Fredoka',sans-serif}
+
+/* ================= 6. BOARDING PASS / TIKET PESAWAT ================= */
+[data-style=boarding] body{background:#e8eef3}
+[data-style=boarding] .udb-sec--light{background:#f3f6f9 radial-gradient(circle at 85% 12%,rgb(var(--udb-accent)/.08),transparent 35%)!important;border-top:0!important}
+[data-style=boarding] .udb-h{font-family:'Space Mono',ui-monospace,monospace!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.06em!important;font-size:clamp(1.7rem,8vw,2.6rem)!important;line-height:1.1!important}
+[data-style=boarding] .udb-card{position:relative;background:#fff!important;color:#1b2430!important;border:0!important;border-radius:16px!important;padding-top:54px!important;padding-bottom:60px!important;box-shadow:0 20px 40px -22px rgba(20,40,70,.45)!important;-webkit-mask:radial-gradient(circle 13px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-style=boarding] .udb-card *{color:inherit}
+[data-style=boarding] .udb-card::before{content:"BOARDING PASS  ✈  " var(--udb-tamu,"PENUMPANG");position:absolute;left:0;right:0;top:0;height:38px;display:flex;align-items:center;justify-content:center;background:rgb(var(--udb-accent));color:#fff;font:700 11px/1 'Space Mono','Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',monospace;letter-spacing:.18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+[data-style=boarding] .udb-card::after{content:"";position:absolute;left:24px;right:24px;bottom:16px;height:30px;background:repeating-linear-gradient(90deg,#1b2430 0 2px,transparent 2px 4px,#1b2430 4px 5px,transparent 5px 8px,#1b2430 8px 11px,transparent 11px 13px);opacity:.85;border-top:2px dashed #c9d3dc;padding-top:10px;background-clip:content-box}
+[data-style=boarding] .udb-btn{border-radius:8px!important;font-family:'Space Mono',monospace!important;font-weight:700;font-size:.8rem!important;letter-spacing:.12em!important;text-transform:uppercase;border:2px dashed rgb(255 255 255/.7)!important}
+[data-style=boarding] .udb-portrait{border-radius:12px!important;border:3px solid #fff!important;box-shadow:0 0 0 1px #c9d3dc,0 12px 24px -12px rgba(20,40,70,.5)!important}
+[data-style=boarding] .udb-rule{width:150px!important;height:14px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 14' fill='none' stroke='%231e4e8c' stroke-width='1.6'%3E%3Cpath d='M2 7h56M92 7h56' stroke-dasharray='4 4'/%3E%3Cpath d='M66 7h18M76 2l8 5-8 5M70 4l-4 3 4 3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important}
+[data-style=boarding] .udb-family__label span{font:700 .85em 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){
+	[data-style=cinematic] body::after{animation:none}
+	[data-style=storybook] [data-gaya-hal]{transition:none;opacity:1!important;transform:none!important}
+}
+
+/* Judul bagian (h3) dan nama (h4) ikut gaya masing-masing */
+[data-style=doodle] .udb-sec :is(h3,h4).font-serif{font-family:'Caveat',cursive!important;font-weight:700!important;font-style:normal!important;font-size:1.9rem!important;letter-spacing:0!important}
+[data-style=retro] .udb-sec h3.font-serif{font-family:'Press Start 2P',monospace!important;font-size:.95rem!important;line-height:1.5!important;text-transform:uppercase;letter-spacing:.04em!important}
+[data-style=retro] .udb-sec h4.font-serif{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-style:normal!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.02em!important}
+[data-style=cinematic] .udb-sec h3.font-serif{font-family:'Bebas Neue',Impact,sans-serif!important;font-weight:400!important;font-size:2.2rem!important;letter-spacing:.14em!important;color:#f4f1ea!important}
+[data-style=cinematic] .udb-sec h4.font-serif{font-family:'Bebas Neue',Impact,sans-serif!important;font-style:normal!important;font-size:1.9rem!important;letter-spacing:.08em!important;color:rgb(var(--udb-accent-light))!important}
+[data-style=anime] .udb-sec h3.font-serif{font-family:'Fredoka',system-ui,sans-serif!important;font-weight:600!important;font-size:1.8rem!important;color:#fff!important;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:3px 3px 0 rgb(var(--udb-accent))}
+[data-style=anime] .udb-sec h4.font-serif{font-family:'Fredoka',system-ui,sans-serif!important;font-style:normal!important;font-weight:600!important}
+[data-style=boarding] .udb-sec :is(h3,h4).font-serif{font-family:'Space Mono',ui-monospace,monospace!important;font-style:normal!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.06em!important}

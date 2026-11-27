@@ -1,0 +1,71 @@
+{
+  "repository": "arimpranata/uvasara",
+  "release": "v2026.11.27",
+  "packages": {
+    "uvasara": {
+      "name": "Uvasara",
+      "type": "theme",
+      "version": "1.18.1",
+      "download_url": "https://github.com/arimpranata/uvasara/releases/download/v2026.11.27/uvasara.zip",
+      "sha256": "0c39d3fd5fddadf431cc4c94c5739314575082dab1aac2b375142412a5513004",
+      "homepage": "https://github.com/arimpranata/uvasara",
+      "requires": "6.2",
+      "requires_php": "7.4",
+      "tested": "6.8",
+      "released": "2026-11-27",
+      "changelog": "<h4>1.18.1</h4><ul><li>Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.</li></ul>"
+    },
+    "undangan-digital-bali": {
+      "name": "Undangan Digital Bali",
+      "type": "plugin",
+      "version": "2.10.2",
+      "download_url": "https://github.com/arimpranata/uvasara/releases/download/v2026.11.27/undangan-digital-bali.zip",
+      "sha256": "7bf11ce5f8ebe229bfe82ff0fa5d827b4a4c3277bf6f0f4cf28bbda71d3d9ee1",
+      "homepage": "https://github.com/arimpranata/uvasara",
+      "requires": "6.0",
+      "requires_php": "7.4",
+      "tested": "",
+      "released": "2026-11-27",
+      "changelog": "<h4>2.10.2</h4><ul><li>Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.</li></ul>"
+    },
+    "uvasara-kamera-tamu": {
+      "name": "Uvasara Kamera Tamu",
+      "type": "plugin",
+      "version": "3.3.2",
+      "download_url": "https://github.com/arimpranata/uvasara/releases/download/v2026.11.27/uvasara-kamera-tamu.zip",
+      "sha256": "b3d21f28acfcefc2e5be818433b78b9d9a0d37c24fd53a94ac44ac202893fe8b",
+      "homepage": "https://github.com/arimpranata/uvasara",
+      "requires": "6.2",
+      "requires_php": "7.4",
+      "tested": "",
+      "released": "2026-11-27",
+      "changelog": "<h4>3.3.2</h4><ul><li>Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.</li></ul>"
+    },
+    "uvasara-rencana-biaya": {
+      "name": "Uvasara RAB Pernikahan",
+      "type": "plugin",
+      "version": "1.4.1",
+      "download_url": "https://github.com/arimpranata/uvasara/releases/download/v2026.11.27/uvasara-rencana-biaya.zip",
+      "sha256": "0c68f3a0a3dbc7e473e67c1b3be60f7bfbe452cdacbaf9319743aa8a1ca59564",
+      "homepage": "https://github.com/arimpranata/uvasara",
+      "requires": "6.2",
+      "requires_php": "7.4",
+      "tested": "",
+      "released": "2026-11-27",
+      "changelog": "<h4>1.4.1</h4><ul><li>Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.</li></ul>"
+    },
+    "uvasara-studio-tema": {
+      "name": "Uvasara Studio Tema",
+      "type": "plugin",
+      "version": "1.0.2",
+      "download_url": "https://github.com/arimpranata/uvasara/releases/download/v2026.11.27/uvasara-studio-tema.zip",
+      "sha256": "17468186243b4914390e3adae0eade21f1a6b1007aa2d079317ce92ab2844dc4",
+      "homepage": "https://github.com/arimpranata/uvasara",
+      "requires": "6.2",
+      "requires_php": "7.4",
+      "tested": "",
+      "released": "2026-11-27",
+      "changelog": "<h4>1.0.2</h4><ul><li>Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.</li></ul>"
+    }
+  }
+}

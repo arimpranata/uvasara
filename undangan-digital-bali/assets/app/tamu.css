@@ -1,0 +1,70 @@
+/* Interaksi tamu di halaman undangan: galeri slide, RSVP, buku tamu, amplop digital.
+   Warna mengikuti tema undangan (--udb-* berisi "R G B"). */
+.udb-x { --x-accent: rgb(var(--udb-accent, 142 103 48)); --x-ink: rgb(var(--udb-ink, 47 38 32)); --x-soft: rgb(var(--udb-accent-soft, 251 241 230)); box-sizing: border-box; width: 100%; padding: 56px 20px 32px; background: #fff; border-top: 1px solid #f1ece5; color: var(--x-ink); font-family: "Figtree", "Plus Jakarta Sans", system-ui, sans-serif; text-align: center; }
+.udb-x[hidden] { display: none; }
+.udb-x *, .udb-x *::before, .udb-x *::after { box-sizing: border-box; }
+.udb-x__block { max-width: 560px; margin: 0 auto 48px; }
+.udb-x__title { margin: 0 0 10px; font: italic 600 clamp(28px, 7vw, 38px)/1.15 "Cormorant Garamond", "Lora", Georgia, serif; color: var(--x-accent); }
+.udb-x__lead { margin: 0 auto 22px; max-width: 42ch; font-size: 15px; line-height: 1.6; opacity: .85; }
+.udb-x__fine { margin: 8px auto 0; max-width: 46ch; font-size: 12px; opacity: .6; }
+
+/* Galeri slide */
+.udb-x--slide { padding-bottom: 8px; }
+.udb-x .udb-slide { position: relative; max-width: 560px; margin: 0 auto; }
+.udb-x .udb-slide__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; }
+.udb-x .udb-slide__track::-webkit-scrollbar { display: none; }
+.udb-x .udb-slide__item { flex: 0 0 100%; margin: 0; scroll-snap-align: center; position: relative; aspect-ratio: 4 / 5; background: var(--x-soft); }
+.udb-x .udb-slide__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.udb-x .udb-slide__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.6)); color: #fff; font-size: 14px; }
+.udb-x .udb-slide__nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--x-ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.udb-x .udb-slide__nav--prev { left: 10px; }
+.udb-x .udb-slide__nav--next { right: 10px; }
+.udb-x .udb-slide__dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.udb-x .udb-slide__dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.18); transition: background .2s, width .2s; }
+.udb-x .udb-slide__dots span.is-on { width: 18px; border-radius: 4px; background: var(--x-accent); }
+
+/* RSVP */
+.udb-x .udb-rsvp { display: grid; gap: 14px; text-align: left; padding: 22px; border: 1px solid #efe7dc; border-radius: 18px; background: #fffdf9; }
+.udb-x .udb-f { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; font-size: 14px; }
+.udb-x .udb-f > span, .udb-x .udb-f legend { font-weight: 600; font-size: 13px; padding: 0; }
+.udb-x .udb-f input, .udb-x .udb-f select, .udb-x .udb-f textarea { width: 100%; padding: 11px 13px; border: 1px solid #e3d8ca; border-radius: 10px; background: #fff; font: inherit; font-size: 16px; color: inherit; }
+.udb-x .udb-f input:focus, .udb-x .udb-f select:focus, .udb-x .udb-f textarea:focus { outline: 2px solid var(--x-accent); outline-offset: 1px; }
+.udb-x .udb-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.udb-x .udb-choice legend { width: 100%; margin-bottom: 6px; }
+.udb-x .udb-choice label { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border: 1px solid #e3d8ca; border-radius: 999px; background: #fff; cursor: pointer; font-size: 14px; }
+.udb-x .udb-choice label:has(input:checked) { border-color: var(--x-accent); background: var(--x-soft); font-weight: 600; }
+.udb-x .udb-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; }
+.udb-x .udb-check input { margin-top: 3px; flex: none; accent-color: var(--x-accent); }
+.udb-x .udb-pdp { font-size: 12.5px; line-height: 1.55; opacity: .85; }
+.udb-x .udb-pdp summary { cursor: pointer; font-weight: 600; }
+.udb-x .udb-pdp p { margin: 8px 0 0; }
+.udb-x .udb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--x-accent); color: #fff; font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; }
+.udb-x .udb-btn:disabled { opacity: .6; cursor: default; }
+.udb-x .udb-btn--ghost { min-height: 38px; padding: 0 16px; background: #fff; color: var(--x-accent); border: 1px solid var(--x-accent); font-size: 13px; }
+.udb-x .udb-note { margin: -4px 0 0; font-size: 12px; opacity: .65; }
+.udb-x .udb-msg { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--x-soft); font-size: 14px; }
+.udb-x .udb-msg.is-error { background: #fdecea; color: #a12a20; }
+.udb-x .udb-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* Buku tamu */
+.udb-x .udb-wishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: 460px; overflow-y: auto; text-align: left; }
+.udb-x .udb-wishes li { padding: 14px 16px; border-radius: 14px; background: var(--x-soft); }
+.udb-x .udb-wishes b { font-size: 15px; }
+.udb-x .udb-wishes p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; white-space: pre-line; }
+.udb-x .udb-wishes small { display: block; margin-top: 6px; font-size: 12px; opacity: .6; }
+.udb-x .udb-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fff; color: var(--x-accent); font-size: 11px; font-weight: 700; vertical-align: 2px; }
+.udb-x .udb-empty { font-size: 14px; opacity: .7; }
+
+/* Amplop digital */
+.udb-x .udb-gifts { display: grid; gap: 12px; }
+.udb-x .udb-gift { display: grid; gap: 4px; justify-items: center; padding: 20px; border: 1px solid #efe7dc; border-radius: 18px; background: #fffdf9; font-size: 14px; }
+.udb-x .udb-gift__bank { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--x-accent); }
+.udb-x .udb-gift__no { font-size: 22px; letter-spacing: .04em; }
+.udb-x .udb-gift .udb-btn { margin-top: 8px; }
+.udb-x .udb-gift--qris { margin: 0; }
+.udb-x .udb-gift--qris img { width: min(240px, 100%); height: auto; border-radius: 10px; }
+.udb-x .udb-gift--qris figcaption { font-size: 12px; opacity: .7; }
+.udb-x .udb-choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.udb-x .udb-choice legend { grid-column: 1 / -1; }
+.udb-x .udb-choice label { justify-content: center; gap: 5px; padding: 10px 4px; white-space: nowrap; font-size: 13px; line-height: 1.2; min-width: 0; }
+.udb-x .udb-choice input { margin: 0; flex: none; width: auto; }

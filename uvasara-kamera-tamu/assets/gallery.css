@@ -1,0 +1,73 @@
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-display: swap; src: url(fonts/playfair-display-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; font-display: swap; src: url(fonts/playfair-display-latin-wght-italic.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2"); }
+/* Kamera Tamu — galeri & QR di halaman undangan. Warna bisa ditimpa tema lewat variabel ini. */
+.uvk-galeri, .uvk-qr, .uvk-lightbox {
+	--uvk-bg: #fffaf4;
+	--uvk-card: #ffffff;
+	--uvk-ink: #2f2620;
+	--uvk-muted: #6b5c50;
+	--uvk-line: #ecdccb;
+	--uvk-gold: #8e6730;
+	--uvk-serif: "Playfair Display", Georgia, serif;
+}
+.uvk-galeri { box-sizing: border-box; max-width: 1100px; margin: 64px auto; padding: 0 16px; text-align: center; color: var(--uvk-ink); }
+.uvk-galeri *, .uvk-qr * { box-sizing: border-box; }
+.uvk-galeri__eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--uvk-gold); }
+.uvk-galeri__title { margin: 0 0 8px; font: 600 clamp(30px, 6vw, 46px)/1.1 var(--uvk-serif); color: var(--uvk-ink); }
+.uvk-galeri__lead { margin: 0 auto 28px; color: var(--uvk-muted); max-width: 40ch; }
+.uvk-galeri__lead b { color: var(--uvk-ink); font-weight: 500; }
+.uvk-galeri__grid { columns: 3 150px; column-gap: 10px; text-align: left; }
+.uvk-foto { break-inside: avoid; margin: 0 0 12px; padding: 7px 7px 0; background: var(--uvk-card); border-radius: 4px; box-shadow: 0 14px 30px -22px rgba(120, 80, 50, .45); }
+.uvk-foto img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.uvk-foto figcaption { display: flex; justify-content: space-between; gap: 8px; padding: 7px 3px 9px; font: italic 400 14px/1.2 var(--uvk-serif); color: var(--uvk-ink); }
+.uvk-foto figcaption span { font-style: normal; font-size: 11px; color: var(--uvk-muted); }
+.uvk-foto.is-new { animation: uvk-develop 1.6s ease both; }
+@keyframes uvk-develop { from { opacity: 0; filter: brightness(1.8) sepia(.6) blur(4px); } to { opacity: 1; filter: none; } }
+
+.uvk-qr { max-width: 320px; margin: 32px auto; padding: 22px; text-align: center; background: var(--uvk-card); border: 1px solid var(--uvk-line); border-radius: 160px 160px 18px 18px; color: var(--uvk-ink); }
+.uvk-qr__code { width: 180px; margin: 28px auto 14px; }
+.uvk-qr__code svg { display: block; width: 100%; height: auto; }
+.uvk-qr__label { margin: 0 0 4px; font: 600 22px/1.2 var(--uvk-serif); }
+.uvk-qr__sub { margin: 0 0 12px; font-size: 14px; color: var(--uvk-muted); }
+.uvk-qr__link { font-size: 14px; color: var(--uvk-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.uvk-lightbox { position: fixed; inset: 0; z-index: 99999; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 16px; background: rgba(255, 250, 244, .97); }
+.uvk-lightbox[hidden] { display: none; }
+.uvk-lightbox figure { margin: 0; display: grid; justify-items: center; gap: 10px; }
+.uvk-lightbox img { max-width: 100%; max-height: 80vh; border-radius: 4px; box-shadow: 0 30px 70px -36px rgba(120, 80, 50, .5); }
+.uvk-lightbox figcaption { display: flex; gap: 16px; align-items: center; font: italic 400 18px/1 var(--uvk-serif); color: var(--uvk-ink); }
+.uvk-lightbox figcaption a { font: 400 14px/1 system-ui, sans-serif; color: var(--uvk-ink); }
+.uvk-lb-close, .uvk-lb-nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--uvk-line); background: #fff; color: var(--uvk-ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.uvk-lb-close { position: absolute; top: 16px; right: 16px; }
+@media (max-width: 600px) {
+	.uvk-lightbox { grid-template-columns: 1fr; }
+	.uvk-lb-nav { position: absolute; bottom: 20px; }
+	.uvk-lb-prev { left: 20px; }
+	.uvk-lb-next { right: 20px; }
+}
+
+/* Undangan Digital Bali: bagian di atas Salam Penutup, ikut warna tema undangan (--udb-* berisi "R G B") */
+.uvk-udb, .uvk-udb .uvk-galeri { --uvk-gold: rgb(var(--udb-accent, 142 103 48)); --uvk-ink: rgb(var(--udb-ink, 47 38 32)); --uvk-serif: "Cormorant Garamond", Georgia, serif; }
+.uvk-udb { width: 100%; background: #fff; border-top: 1px solid #f3f4f6; padding: 64px 0 40px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; text-align: center; }
+.uvk-udb[hidden] { display: none; }
+.uvk-udb .uvk-galeri { margin: 0 auto; }
+.uvk-udb .uvk-galeri__title { font-style: italic; }
+.uvk-cta { box-sizing: border-box; max-width: 520px; margin: 0 auto 40px; padding: 0 20px; color: var(--uvk-ink); }
+.uvk-cta .uvk-galeri__lead { margin-bottom: 20px; }
+.uvk-cta__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--uvk-gold); color: #fff !important; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: .03em; box-shadow: 0 14px 30px -16px rgb(var(--udb-accent, 142 103 48) / .8); }
+.uvk-cta__btn { gap: 10px; border: 0; font-family: inherit; cursor: pointer; }
+.uvk-cta__icon { width: 20px; height: 20px; flex: none; }
+.uvk-cta__btn.is-locked, .uvk-cta__btn[disabled] { background: #f1ede8; color: #9a8f86 !important; border: 1px dashed #cfc5bb; box-shadow: none; cursor: not-allowed; filter: none; }
+.uvk-cta__info { margin: 12px 0 0; font-size: 13px; color: #9a8f86; }
+.uvk-cta__btn:hover { filter: brightness(1.08); }
+.uvk-cta__qr { display: none; margin-top: 24px; }
+.uvk-cta__qr .uvk-qr__code { width: 140px; margin: 0 auto 8px; padding: 10px; background: #fff; border: 1px solid #eee5da; border-radius: 12px; }
+.uvk-cta__qr .uvk-qr__code svg { display: block; width: 100%; height: auto; }
+.uvk-udb .uvk-galeri > .uvk-galeri__eyebrow, .uvk-udb .uvk-galeri > .uvk-galeri__title { display: none; }
+.uvk-udb__head { padding: 0 20px; }
+@media (min-width: 900px) and (hover: hover) { .uvk-cta__qr { display: block; } }
+@media (max-width: 480px) {
+	.uvk-foto { padding: 5px 5px 0; margin-bottom: 10px; }
+	.uvk-foto figcaption { font-size: 12px; padding: 5px 2px 7px; }
+}
