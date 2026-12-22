@@ -48,7 +48,7 @@ function uvasara_defaults() {
 
 		'kebijakan_aktif'    => __( 'Undangan tetap aktif dan bisa dibuka tamu minimal 12 bulan setelah tanggal acara.', 'uvasara' ),
 		'kebijakan_foto'     => __( 'Foto dari Kamera Tamu disimpan minimal 6 bulan setelah acara. Unduh semua foto (.zip) dari menu Galeri Foto sebelum masa itu berakhir.', 'uvasara' ),
-		'kebijakan_kerja'    => __( 'Paket Pratinjau, Bronze, Silver, dan Gold Anda isi sendiri di portal dan langsung jadi. Untuk Titanium, tim kami menyelesaikan undangan dalam 1–3 hari kerja setelah data lengkap kami terima.', 'uvasara' ),
+		'kebijakan_kerja'    => __( 'Paket Pratinjau, Siki, Kalih, dan Tige Anda isi sendiri di portal dan langsung jadi. Untuk Papat, tim kami menyelesaikan undangan dalam 1–3 hari kerja setelah data lengkap kami terima.', 'uvasara' ),
 		'kebijakan_refund'   => __( 'Pembayaran dapat dikembalikan penuh bila undangan belum dipublikasikan dan permintaan diajukan paling lambat 7 hari setelah pembayaran. Setelah undangan terbit, pembayaran tidak dapat dikembalikan.', 'uvasara' ),
 
 		'cookie_enabled'=> true,
@@ -73,11 +73,11 @@ function uvasara_default_packages() {
 	$shots = function_exists( 'uvk_opt' ) ? (int) uvk_opt( 'shots' ) : 15;
 	return implode( "\n", array(
 		__( 'Pratinjau|0|Coba dulu sebelum memilih paket.|Satu undangan; Lihat pratinjau di ponsel; RAB Pernikahan nikah; Tanpa kartu atau pembayaran', 'uvasara' ),
-		__( 'Bronze|99000|Undangan hemat yang siap dibagikan.|Publikasi undangan; RSVP & buku tamu; Musik, peta, hitung mundur', 'uvasara' ),
-		__( 'Silver|299000|Undangan siap dibagikan ke semua tamu.|Publikasi undangan; Tautan personal & konfirmasi WhatsApp; Lokasi dan rangkaian acara', 'uvasara' ),
+		__( 'Siki|99000|Undangan hemat yang siap dibagikan.|Publikasi undangan; RSVP & buku tamu; Musik, peta, hitung mundur', 'uvasara' ),
+		__( 'Kalih|299000|Undangan siap dibagikan ke semua tamu.|Publikasi undangan; Tautan personal & konfirmasi WhatsApp; Lokasi dan rangkaian acara', 'uvasara' ),
 		/* translators: %d: photos per guest */
-		sprintf( __( 'Gold*|599000|Undangan plus album foto dari tamu.|Semua fitur Silver; QR kamera tamu, %d foto per tamu; Galeri di halaman undangan; Unduh semua foto', 'uvasara' ), $shots ),
-		__( 'Titanium|1500000|Kami siapkan, kamu tinggal memeriksa.|Semua fitur Gold; Pengisian awal oleh tim kami; Satu putaran revisi konten', 'uvasara' ),
+		sprintf( __( 'Tige*|599000|Undangan plus album foto dari tamu.|Semua fitur Kalih; QR kamera tamu, %d foto per tamu; Galeri di halaman undangan; Unduh semua foto', 'uvasara' ), $shots ),
+		__( 'Papat|1500000|Kami siapkan, kamu tinggal memeriksa.|Semua fitur Tige; Pengisian awal oleh tim kami; Satu putaran revisi konten', 'uvasara' ),
 	) );
 }
 
@@ -133,7 +133,7 @@ function uvasara_whatsapp_url( $text = '' ) {
 }
 
 /** URL pemesanan paket berbayar: WhatsApp, atau email bila nomor belum diisi. */
-function uvasara_order_url( $package, $invitation_id = 0 ) {
+function uvasara_order_url( $package, $invitation_id = 0 ) { // $package: kunci paket (silver, …) atau namanya.
 	/* translators: %s: package name */
 	$text = sprintf( __( 'Halo Uvasara, saya ingin memesan paket %s.', 'uvasara' ), $package );
 	if ( $invitation_id ) {

@@ -203,7 +203,7 @@ class UDB_Tamu {
 		return false;
 	}
 
-	/** Amplop digital, galeri slide, dan pantauan kunjungan: mulai paket Silver (atau contoh & pratinjau). */
+	/** Amplop digital, galeri slide, dan pantauan kunjungan: mulai paket Kalih (atau contoh & pratinjau). */
 	public static function lengkap( $id ) {
 		return ! $id || UDB_Paket::allows( $id, 'lengkap' );
 	}
@@ -390,7 +390,7 @@ class UDB_Tamu {
 				<?php if ( $visits ) : ?><button type="button" class="pt-link" data-udb-csv="visits"><?php esc_html_e( 'Unduh CSV', 'undangan-digital-bali' ); ?></button><?php endif; ?></h4>
 			<p class="udb-help"><?php esc_html_e( 'Tercatat dari tautan personal (?kepada=Nama) di tab Tamu & Link. Kunjungan tanpa nama digabung sebagai "Tautan umum".', 'undangan-digital-bali' ); ?></p>
 			<?php if ( ! self::lengkap( $post->ID ) ) : ?>
-				<p class="udb-empty"><?php esc_html_e( 'Pantauan kunjungan tersedia mulai paket Silver.', 'undangan-digital-bali' ); ?> <a href="<?php echo esc_url( UDB_Paket::upgrade_url( $post->ID, 'silver' ) ); ?>"><?php esc_html_e( 'Naik paket', 'undangan-digital-bali' ); ?></a></p>
+				<p class="udb-empty"><?php esc_html_e( 'Pantauan kunjungan tersedia mulai paket Kalih.', 'undangan-digital-bali' ); ?> <a href="<?php echo esc_url( UDB_Paket::upgrade_url( $post->ID, 'silver' ) ); ?>"><?php esc_html_e( 'Naik paket', 'undangan-digital-bali' ); ?></a></p>
 			<?php elseif ( ! $visits ) : ?>
 				<p class="udb-empty"><?php esc_html_e( 'Belum ada yang membuka tautan.', 'undangan-digital-bali' ); ?></p>
 			<?php else : ?>

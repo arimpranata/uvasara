@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Undangan Digital Bali
  * Description:       Undangan digital beranimasi (Wiwaha, Ulang Tahun, Mepandes, Rapat) dengan portal pengguna: daftar, masuk (email, Google, Facebook, Apple), dashboard, editor dengan pratinjau langsung, dan publikasi.
- * Version:           2.11.0
+ * Version:           2.11.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Undangan Digital Bali
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UDB_VERSION', '2.11.0' );
+define( 'UDB_VERSION', '2.11.1' );
 define( 'UDB_FILE', __FILE__ );
 define( 'UDB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UDB_URL', plugin_dir_url( __FILE__ ) );

@@ -63,8 +63,8 @@ $cara = array(
 			<ul class="checklist">
 				<li><?php echo uvasara_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Undangan untuk pernikahan, upacara adat, perayaan, komunitas, dan acara bisnis', 'uvasara' ); ?></span></li>
 				<li><?php echo uvasara_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'RSVP, buku tamu, dan tautan personal per tamu', 'uvasara' ); ?></span></li>
-				<li><?php echo uvasara_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Kamera Tamu lewat QR pada paket Gold dan Titanium', 'uvasara' ); ?></span></li>
-				<li><?php echo uvasara_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Pada paket Titanium, tim kami yang mengisi undangannya', 'uvasara' ); ?></span></li>
+				<li><?php echo uvasara_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Kamera Tamu lewat QR pada paket Tige dan Papat', 'uvasara' ); ?></span></li>
+				<li><?php echo uvasara_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Pada paket Papat, tim kami yang mengisi undangannya', 'uvasara' ); ?></span></li>
 			</ul>
 		</div>
 		<?php echo UDB_Leads::form(); // phpcs:ignore WordPress.Security.EscapeOutput -- sudah di-escape di plugin. ?>

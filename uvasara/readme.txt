@@ -68,6 +68,9 @@ Bila plugin Undangan Digital Bali aktif:
 Kamera Tamu & galeri foto undangan diatur oleh plugin Uvasara Kamera Tamu.
 
 == Changelog ==
+= 1.19.1 =
+* Nama paket: Bronze → Siki, Silver → Kalih, Gold → Tige, Titanium → Papat. Artikel blog bawaan ikut diperbarui.
+
 = 1.19.0 =
 * Halaman harga: paket Bronze, harga coret saat promo, dan Pratinjau gratis sebagai baris pembuka.
 * Bilah promo dan hitung mundur otomatis mengikuti promo aktif di Undangan → Promo; cache dibersihkan saat promo mulai dan berakhir.

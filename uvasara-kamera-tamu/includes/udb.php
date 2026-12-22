@@ -138,8 +138,8 @@ add_action( 'udb_editor_panels', function ( $post, $panel_nav ) {
 		<h3 class="udb-panel__title"><?php esc_html_e( 'Galeri Foto', 'uvasara-kamera' ); ?></h3>
 		<p class="udb-intro"><?php esc_html_e( 'QR kamera, foto dari tamu, dan unduhan. Perubahan tampil/sembunyi/hapus langsung berlaku tanpa menyimpan undangan.', 'uvasara-kamera' ); ?></p>
 		<?php if ( ! uvk_paket_allows( $post->ID ) ) : ?>
-			<p class="pt-notice pt-notice--info"><?php esc_html_e( 'Kamera Tamu tersedia mulai paket Gold. Setelah paket undangan ini ditingkatkan, kamera dan galeri aktif otomatis.', 'uvasara-kamera' ); ?>
-				<a href="<?php echo esc_url( UDB_Paket::upgrade_url( $post->ID, 'gold' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Tingkatkan ke Gold', 'uvasara-kamera' ); ?> ↗</a></p>
+			<p class="pt-notice pt-notice--info"><?php esc_html_e( 'Kamera Tamu tersedia mulai paket Tige. Setelah paket undangan ini ditingkatkan, kamera dan galeri aktif otomatis.', 'uvasara-kamera' ); ?>
+				<a href="<?php echo esc_url( UDB_Paket::upgrade_url( $post->ID, 'gold' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Tingkatkan ke Tige', 'uvasara-kamera' ); ?> ↗</a></p>
 		<?php endif; ?>
 		<?php echo uvk_manager_html( $post->ID, 'editor' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<?php

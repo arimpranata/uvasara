@@ -73,9 +73,9 @@ function uvasara_blog_posts() {
 
 <h2>Memilih paket yang sesuai</h2>
 <ul>
-<li><strong>Silver</strong> untuk undangan yang siap dibagikan: tautan sendiri, tautan personal, RSVP, buku tamu, musik, peta, dan hitung mundur.</li>
-<li><strong>Gold</strong> menambahkan QR Kamera Tamu dan galeri foto tamu.</li>
-<li><strong>Titanium</strong> menambahkan pengisian undangan oleh tim kami dan bantuan prioritas lewat WhatsApp.</li>
+<li><strong>Kalih</strong> untuk undangan yang siap dibagikan: tautan sendiri, tautan personal, RSVP, buku tamu, musik, peta, dan hitung mundur.</li>
+<li><strong>Tige</strong> menambahkan QR Kamera Tamu dan galeri foto tamu.</li>
+<li><strong>Papat</strong> menambahkan pengisian undangan oleh tim kami dan bantuan prioritas lewat WhatsApp.</li>
 </ul>
 <p>Setiap paket berlaku untuk satu undangan, dan undangan berikutnya mendapat diskon add-on. Bandingkan isinya di <a href="{harga}">halaman harga</a>, pelajari <a href="{fitur}">semua fitur</a>, atau langsung <a href="{buat}">buat pratinjau gratis</a>.</p>
 HTML
@@ -190,7 +190,7 @@ HTML
 <li><strong>RSVP dan buku tamu</strong>: tamu mengonfirmasi kehadiran dan menulis ucapan.</li>
 <li><strong>Amplop digital</strong>: QRIS dan nomor rekening dengan tombol salin.</li>
 <li><strong>Galeri slide</strong> untuk foto prewedding atau dokumentasi keluarga.</li>
-<li><strong>Kamera Tamu</strong> (paket Gold ke atas): tamu memotret saat acara lewat QR, fotonya masuk ke galeri undangan.</li>
+<li><strong>Kamera Tamu</strong> (paket Tige ke atas): tamu memotret saat acara lewat QR, fotonya masuk ke galeri undangan.</li>
 </ul>
 
 <h2>5. Publikasikan dan bagikan</h2>
@@ -430,7 +430,7 @@ HTML
 
 <h2>Unduh semua foto sekaligus</h2>
 <p>Setelah acara, unduh seluruh foto dalam satu berkas .zip dari portal. Cocok sebagai pelengkap dokumentasi profesional.</p>
-<p>Kamera Tamu tersedia di paket Gold dan Titanium. <a href="{harga}">Lihat perbandingan paket</a> atau pelajari <a href="{fitur}#kamera">fitur lengkapnya</a>.</p>
+<p>Kamera Tamu tersedia di paket Tige dan Papat. <a href="{harga}">Lihat perbandingan paket</a> atau pelajari <a href="{fitur}#kamera">fitur lengkapnya</a>.</p>
 HTML
 			,
 		),

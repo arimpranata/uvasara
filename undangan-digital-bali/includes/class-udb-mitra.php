@@ -218,7 +218,7 @@ class UDB_Mitra {
 
 	public static function commission( $order ) {
 		if ( ! UDB_Paket::komisi( $order->paket ) ) {
-			return; // Paket hemat (Bronze) dijual tanpa komisi mitra.
+			return; // Paket hemat (Siki) dijual tanpa komisi mitra.
 		}
 		$buyer = (int) $order->user_id;
 		$ref   = (int) get_user_meta( $buyer, self::REF_META, true );
@@ -356,7 +356,7 @@ class UDB_Mitra {
 		add_submenu_page( 'edit.php?post_type=' . UDB_POST_TYPE, __( 'Reseller & Komisi', 'undangan-digital-bali' ), __( 'Reseller', 'undangan-digital-bali' ), 'manage_options', 'udb-mitra', array( __CLASS__, 'admin_page' ) );
 	}
 
-	/** Nama paket tanpa komisi, mis. "Bronze" ('' bila semua paket berkomisi). */
+	/** Nama paket tanpa komisi, mis. "Siki" ('' bila semua paket berkomisi). */
 	public static function excluded() {
 		$out = array();
 		foreach ( UDB_Paket::all() as $k => $p ) {

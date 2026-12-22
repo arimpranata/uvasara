@@ -144,8 +144,8 @@ switch ( $v ) :
 				</div>
 			</div>
 			<ul class="vz-feed">
-				<li><span>Wa*** Pe***</span><em><?php esc_html_e( 'Gold', 'uvasara' ); ?></em><b>+<?php echo esc_html( $rp( $gold * $rate / 100 ) ); ?></b></li>
-				<li><span><?php esc_html_e( 'Pesanan Anda (klien)', 'uvasara' ); ?></span><em><?php esc_html_e( 'Silver', 'uvasara' ); ?></em><b>+<?php echo esc_html( $rp( 299000 * $rate / 100 ) ); ?></b></li>
+				<li><span>Wa*** Pe***</span><em><?php esc_html_e( 'Tige', 'uvasara' ); ?></em><b>+<?php echo esc_html( $rp( $gold * $rate / 100 ) ); ?></b></li>
+				<li><span><?php esc_html_e( 'Pesanan Anda (klien)', 'uvasara' ); ?></span><em><?php esc_html_e( 'Kalih', 'uvasara' ); ?></em><b>+<?php echo esc_html( $rp( 299000 * $rate / 100 ) ); ?></b></li>
 				<li><span>Ad*** Ma***</span><em><?php esc_html_e( 'Add-on', 'uvasara' ); ?></em><b>+<?php echo esc_html( $rp( $gold * 0.7 * $rate / 100 ) ); ?></b></li>
 			</ul>
 			<span class="vz-badge"><?php echo esc_html( sprintf( __( 'Komisi %d%%', 'uvasara' ), $rate ) ); ?></span>
@@ -159,7 +159,7 @@ switch ( $v ) :
 		$add  = class_exists( 'UDB_Bayar' ) ? UDB_Bayar::price( 'gold', 'addon' ) : (int) round( $gold * ( 100 - $disc ) / 100 );
 		?>
 		<div class="vz vz-addon" aria-hidden="true">
-			<div class="vz-inv" style="background-image:url(<?php echo esc_url( $photo( 'wiwaha', 'pasangan-1' ) ); ?>)"><small><?php esc_html_e( 'Undangan 1', 'uvasara' ); ?></small><b><?php esc_html_e( 'Pawiwahan', 'uvasara' ); ?></b><span><?php esc_html_e( 'Gold', 'uvasara' ); ?> · <?php echo esc_html( $rp( $gold ) ); ?></span></div>
+			<div class="vz-inv" style="background-image:url(<?php echo esc_url( $photo( 'wiwaha', 'pasangan-1' ) ); ?>)"><small><?php esc_html_e( 'Undangan 1', 'uvasara' ); ?></small><b><?php esc_html_e( 'Pawiwahan', 'uvasara' ); ?></b><span><?php esc_html_e( 'Tige', 'uvasara' ); ?> · <?php echo esc_html( $rp( $gold ) ); ?></span></div>
 			<span class="vz-plus">+</span>
 			<div class="vz-inv vz-inv--add" style="background-image:url(<?php echo esc_url( $photo( 'otonan', 'ragam-bali' ) ); ?>)"><small><?php esc_html_e( 'Undangan 2 · add-on', 'uvasara' ); ?></small><b><?php esc_html_e( 'Otonan', 'uvasara' ); ?></b><span><s><?php echo esc_html( $rp( $gold ) ); ?></s> <?php echo esc_html( $rp( $add ) ); ?></span><em><?php echo esc_html( sprintf( __( 'Hemat %d%%', 'uvasara' ), $disc ) ); ?></em></div>
 		</div>

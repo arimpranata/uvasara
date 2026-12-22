@@ -187,7 +187,7 @@ function uvk_settings_page() {
 }
 
 /*
- * Sekali jalan (3.3.1): batas Kamera Tamu sesuai paket Gold & Titanium — maksimal 25 peserta dan
+ * Sekali jalan (3.3.1): batas Kamera Tamu sesuai paket Tige & Papat — maksimal 25 peserta dan
  * 150 foto per acara, 15 foto per peserta. Setelah ini admin tetap bisa mengubahnya di pengaturan.
  */
 add_action( 'init', function () {

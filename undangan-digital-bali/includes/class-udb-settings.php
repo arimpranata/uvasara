@@ -199,10 +199,10 @@ class UDB_Settings {
 						<p class="description"><?php esc_html_e( '0 = tanpa batas.', 'undangan-digital-bali' ); ?></p></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Harga paket (Rp)', 'undangan-digital-bali' ); ?></th>
 						<td>
-							<?php foreach ( array( 'harga_bronze' => 'Bronze', 'harga_silver' => 'Silver', 'harga_gold' => 'Gold', 'harga_titanium' => 'Titanium' ) as $udb_f => $udb_n ) : ?>
+							<?php foreach ( array( 'harga_bronze' => 'Siki', 'harga_silver' => 'Kalih', 'harga_gold' => 'Tige', 'harga_titanium' => 'Papat' ) as $udb_f => $udb_n ) : ?>
 								<label style="display:inline-block;margin-right:14px"><?php echo esc_html( $udb_n ); ?> <input name="<?php echo esc_attr( self::OPTION ); ?>[<?php echo esc_attr( $udb_f ); ?>]" type="number" min="0" step="1000" style="width:120px" value="<?php echo esc_attr( $s[ $udb_f ] ); ?>"></label>
 							<?php endforeach; ?>
-							<p class="description"><?php esc_html_e( 'Pratinjau selalu gratis. Bronze membuka publikasi (tanpa komisi mitra), Silver menambah amplop digital, galeri slide, dan pantauan kunjungan, Gold menambah Kamera Tamu, Titanium menambah bantuan tim. Atur paket tiap undangan di editor portal setelah pembayaran diterima.', 'undangan-digital-bali' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Pratinjau selalu gratis. Siki membuka publikasi (tanpa komisi mitra), Kalih menambah amplop digital, galeri slide, dan pantauan kunjungan, Tige menambah Kamera Tamu, Papat menambah bantuan tim. Atur paket tiap undangan di editor portal setelah pembayaran diterima.', 'undangan-digital-bali' ); ?></p>
 						</td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Mesin pencari', 'undangan-digital-bali' ); ?></th>
 						<td><?php self::flag( 'noindex', $s['noindex'], __( 'Sembunyikan undangan dari Google (noindex)', 'undangan-digital-bali' ) ); ?></td></tr>
@@ -220,10 +220,10 @@ class UDB_Settings {
 						<td><?php self::text( 'email_admin', $s['email_admin'], 'placeholder="' . esc_attr( get_option( 'admin_email' ) ) . '"' ); ?></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Diskon undangan tambahan', 'undangan-digital-bali' ); ?></th>
 						<td><input name="<?php echo esc_attr( self::OPTION ); ?>[persen_addon]" type="number" min="0" max="99" class="small-text" value="<?php echo esc_attr( $s['persen_addon'] ); ?>"> %
-						<p class="description"><?php esc_html_e( 'Satu paket = satu undangan. Undangan berikutnya (add-on) dibayar seharga paket dikurangi persentase ini. Contoh: diskon 30% → Gold Rp599.000 menjadi Rp419.300.', 'undangan-digital-bali' ); ?></p></td></tr>
+						<p class="description"><?php esc_html_e( 'Satu paket = satu undangan. Undangan berikutnya (add-on) dibayar seharga paket dikurangi persentase ini. Contoh: diskon 30% → Tige Rp599.000 menjadi Rp419.300.', 'undangan-digital-bali' ); ?></p></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Komisi mitra', 'undangan-digital-bali' ); ?></th>
 						<td><input name="<?php echo esc_attr( self::OPTION ); ?>[persen_komisi]" type="number" min="0" max="100" class="small-text" value="<?php echo esc_attr( $s['persen_komisi'] ); ?>"> %
-						<p class="description"><?php esc_html_e( 'Dari setiap pembayaran lunas oleh pengguna yang dirujuk reseller, dan dari pesanan reseller sendiri. Paket Bronze tidak menghasilkan komisi.', 'undangan-digital-bali' ); ?></p></td></tr>
+						<p class="description"><?php esc_html_e( 'Dari setiap pembayaran lunas oleh pengguna yang dirujuk reseller, dan dari pesanan reseller sendiri. Paket Siki tidak menghasilkan komisi.', 'undangan-digital-bali' ); ?></p></td></tr>
 				</table>
 
 				<h2><?php esc_html_e( 'Masuk dengan Google', 'undangan-digital-bali' ); ?></h2>

@@ -22,7 +22,7 @@ function uvasara_mitra_join_url() {
 	return class_exists( 'UDB_Portal' ) ? UDB_Portal::url( 'mitra' ) : uvasara_mitra_url();
 }
 
-/** Kalimat pengecualian komisi, mis. " Paket Bronze tidak menghasilkan komisi." */
+/** Kalimat pengecualian komisi, mis. " Paket Siki tidak menghasilkan komisi." */
 function uvasara_mitra_exclude_text() {
 	$x = method_exists( 'UDB_Mitra', 'excluded' ) ? UDB_Mitra::excluded() : '';
 	/* translators: %s: package names */

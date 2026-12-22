@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Uvasara Kamera Tamu
  * Description: Setiap undangan digital mendapat QR. Tamu yang memindainya bisa memotret 15 foto dari ponsel selama acara berlangsung; foto langsung tampil sebagai galeri di halaman undangan. Terhubung otomatis dengan plugin Undangan Digital Bali, dan bisa dipakai untuk jenis konten undangan lain.
- * Version:     3.3.2
+ * Version:     3.3.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author:      Uvasara
@@ -23,7 +23,7 @@ if ( defined( 'AKT_VERSION' ) ) {
 	return;
 }
 
-define( 'UVK_VERSION', '3.3.2' );
+define( 'UVK_VERSION', '3.3.3' );
 define( 'UVK_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-uvasara-updater.php';

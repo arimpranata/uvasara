@@ -46,7 +46,7 @@ $head = ! isset( $args['head'] ) || $args['head'];
 					<?php endif; ?>
 					<?php if ( $p['price'] ) : ?>
 						<?php /* translators: %s: package name */ ?>
-						<a class="btn btn--block <?php echo $p['featured'] ? 'btn--gold' : 'btn--ghost'; ?>" href="<?php echo esc_url( uvasara_order_url( $p['name'] ) ); ?>" rel="noopener"><?php echo esc_html( sprintf( __( 'Pilih %s', 'uvasara' ), $p['name'] ) ); ?></a>
+						<a class="btn btn--block <?php echo $p['featured'] ? 'btn--gold' : 'btn--ghost'; ?>" href="<?php echo esc_url( uvasara_order_url( ! empty( $p['key'] ) ? $p['key'] : $p['name'] ) ); ?>" rel="noopener"><?php echo esc_html( sprintf( __( 'Pilih %s', 'uvasara' ), $p['name'] ) ); ?></a>
 					<?php else : ?>
 						<a class="btn btn--block btn--ghost" href="<?php echo esc_url( uvasara_cta_url() ); ?>"><?php esc_html_e( 'Buat pratinjau gratis', 'uvasara' ); ?></a>
 					<?php endif; ?>

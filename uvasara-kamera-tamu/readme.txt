@@ -1,7 +1,7 @@
 === Uvasara Kamera Tamu ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 License: GPLv2 or later
 
 Setiap undangan digital mendapat QR dan tombol "Buka Kamera Tamu". Tamu memotret dari ponsel
@@ -67,6 +67,9 @@ do_action( 'uvk_photo_saved', $foto_id, $post_id, $tamu ) — setelah foto tersi
 - QR memakai pustaka qrcode-generator (MIT).
 
 == Changelog ==
+= 3.3.3 =
+* Nama paket: Bronze → Siki, Silver → Kalih, Gold → Tige, Titanium → Papat.
+
 = 3.3.2 =
 * Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.
 

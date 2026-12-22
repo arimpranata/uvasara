@@ -1,10 +1,11 @@
 <?php
 /**
- * Paket per undangan: Pratinjau, Bronze, Silver, Gold, Titanium.
+ * Paket per undangan: Pratinjau, Siki, Kalih, Tige, Papat.
+ * Kunci di basis data tetap bronze, silver, gold, titanium agar pesanan lama tidak berubah.
  *
- * Fitur undangan aktif otomatis sesuai paketnya: publikasi mulai Bronze, amplop digital,
- * galeri slide, dan pantauan kunjungan mulai Silver, Kamera Tamu mulai Gold,
- * bantuan pengisian oleh tim di Titanium. Paket diatur administrator setelah pembayaran diterima
+ * Fitur undangan aktif otomatis sesuai paketnya: publikasi mulai Siki, amplop digital,
+ * galeri slide, dan pantauan kunjungan mulai Kalih, Kamera Tamu mulai Tige,
+ * bantuan pengisian oleh tim di Papat. Paket diatur administrator setelah pembayaran diterima
  * (kotak "Paket" di editor portal). Undangan milik administrator selalu mendapat semua fitur.
  *
  * @package UndanganDigitalBali
@@ -68,7 +69,7 @@ class UDB_Paket {
 				'unggulan' => false,
 			),
 			'bronze'    => array(
-				'nama'     => 'Bronze',
+				'nama'     => 'Siki',
 				'harga'    => 99000,
 				'ringkas'  => 'Undangan hemat yang siap dibagikan.',
 				'poin'     => array( 'Semua jenis acara & gaya desain', 'Publikasi undangan dengan tautan sendiri', 'RSVP, buku tamu & tautan personal', 'Musik, peta lokasi, hitung mundur' ),
@@ -77,26 +78,26 @@ class UDB_Paket {
 				'komisi'   => false,
 			),
 			'silver'    => array(
-				'nama'     => 'Silver',
+				'nama'     => 'Kalih',
 				'harga'    => 299000,
 				'ringkas'  => 'Undangan siap dibagikan ke semua tamu.',
-				'poin'     => array( 'Semua fitur Bronze', 'Amplop digital & QRIS', 'Galeri foto slide', 'Pantau siapa yang membuka undangan' ),
+				'poin'     => array( 'Semua fitur Siki', 'Amplop digital & QRIS', 'Galeri foto slide', 'Pantau siapa yang membuka undangan' ),
 				'fitur'    => array( 'publish' => true, 'lengkap' => true, 'kamera' => false, 'bantuan' => false ),
 				'unggulan' => false,
 			),
 			'gold'      => array(
-				'nama'     => 'Gold',
+				'nama'     => 'Tige',
 				'harga'    => 599000,
 				'ringkas'  => 'Undangan plus album foto dari para tamu.',
-				'poin'     => array( 'Semua fitur Silver', 'Kamera Tamu lewat QR, tanpa aplikasi', 'Galeri foto tamu di halaman undangan', 'Kelola & unduh semua foto (.zip)' ),
+				'poin'     => array( 'Semua fitur Kalih', 'Kamera Tamu lewat QR, tanpa aplikasi', 'Galeri foto tamu di halaman undangan', 'Kelola & unduh semua foto (.zip)' ),
 				'fitur'    => array( 'publish' => true, 'lengkap' => true, 'kamera' => true, 'bantuan' => false ),
 				'unggulan' => true,
 			),
 			'titanium'  => array(
-				'nama'     => 'Titanium',
+				'nama'     => 'Papat',
 				'harga'    => 1500000,
 				'ringkas'  => 'Kami siapkan, Anda tinggal memeriksa.',
-				'poin'     => array( 'Semua fitur Gold', 'Pengisian undangan oleh tim kami', 'Satu putaran revisi konten', 'Bantuan prioritas lewat WhatsApp' ),
+				'poin'     => array( 'Semua fitur Tige', 'Pengisian undangan oleh tim kami', 'Satu putaran revisi konten', 'Bantuan prioritas lewat WhatsApp' ),
 				'fitur'    => array( 'publish' => true, 'lengkap' => true, 'kamera' => true, 'bantuan' => true ),
 				'unggulan' => false,
 			),
@@ -118,6 +119,17 @@ class UDB_Paket {
 	public static function komisi( $key ) {
 		$p = self::all()[ $key ] ?? array();
 		return ! isset( $p['komisi'] ) || $p['komisi'];
+	}
+
+	/** Kunci paket dari kunci atau nama tampilnya (mis. "Kalih" → silver). */
+	public static function key_from( $name ) {
+		$name = sanitize_key( $name );
+		foreach ( self::all() as $k => $p ) {
+			if ( $name === $k || sanitize_key( $p['nama'] ) === $name ) {
+				return $k;
+			}
+		}
+		return $name;
 	}
 
 	/** Kunci paket sebuah undangan. */
@@ -169,7 +181,7 @@ class UDB_Paket {
 	}
 
 	/**
-	 * Sekali jalan: undangan yang sudah ada sebelum paket diperkenalkan mendapat Gold,
+	 * Sekali jalan: undangan yang sudah ada sebelum paket diperkenalkan mendapat Tige,
 	 * sehingga undangan yang sedang terbit tidak kehilangan fitur.
 	 */
 	public static function migrate() {

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UVASARA_VERSION', '1.19.0' );
+define( 'UVASARA_VERSION', '1.19.1' );
 define( 'UVASARA_DIR', get_template_directory() );
 define( 'UVASARA_URI', get_template_directory_uri() );
 

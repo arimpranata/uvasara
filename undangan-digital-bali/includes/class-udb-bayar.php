@@ -357,6 +357,7 @@ class UDB_Bayar {
 	/* ------------------------------------------------------------------ */
 
 	public static function order_url( $key = '', $post_id = 0 ) {
+		$key  = UDB_Paket::key_from( $key );
 		$args = UDB_Paket::exists( $key ) && 'pratinjau' !== $key ? array( 'paket' => $key ) : array();
 		return UDB_Portal::url( 'bayar' . ( $post_id ? '/' . (int) $post_id : '' ), $args );
 	}

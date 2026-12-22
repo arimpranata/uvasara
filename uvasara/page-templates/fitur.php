@@ -101,7 +101,7 @@ if ( class_exists( 'UDB_Bayar' ) ) {
 		'visual' => 'addon',
 		'items'  => array(
 			/* translators: 1: discount, 2: example price */
-			sprintf( __( 'Diskon %1$d%% untuk setiap undangan tambahan, mis. Gold menjadi %2$s', 'uvasara' ), $disc, UDB_Paket::rupiah( UDB_Bayar::price( 'gold', 'addon' ) ) ),
+			sprintf( __( 'Diskon %1$d%% untuk setiap undangan tambahan, mis. Tige menjadi %2$s', 'uvasara' ), $disc, UDB_Paket::rupiah( UDB_Bayar::price( 'gold', 'addon' ) ) ),
 			__( 'Pilih paket berbeda untuk setiap undangan', 'uvasara' ),
 			__( 'Naik paket kapan saja, cukup bayar selisihnya', 'uvasara' ),
 			__( 'Paket yang sudah dibayar langsung terpasang ke undangan berikutnya', 'uvasara' ),

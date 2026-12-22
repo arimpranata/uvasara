@@ -133,7 +133,7 @@ function uvasara_get_faq( $group = 'umum' ) {
 		return array(
 			array( 'q' => __( 'Berlangganan atau sekali bayar?', 'uvasara' ), 'a' => __( 'Sekali bayar untuk satu acara. Tak ada biaya bulanan.', 'uvasara' ) ),
 			array( 'q' => __( 'Apa yang bisa dicoba gratis?', 'uvasara' ), 'a' => __( 'Anda bisa membuat undangan dan melihat pratinjaunya tanpa biaya sebelum memilih paket.', 'uvasara' ) ),
-			array( 'q' => __( 'Paket mana yang berisi album foto tamu?', 'uvasara' ), 'a' => __( 'Paket Gold dan Titanium. Paket Bronze dan Silver berisi undangan saja.', 'uvasara' ) ),
+			array( 'q' => __( 'Paket mana yang berisi album foto tamu?', 'uvasara' ), 'a' => __( 'Paket Tige dan Papat. Paket Siki dan Kalih berisi undangan saja.', 'uvasara' ) ),
 			array( 'q' => __( 'Apakah tamu perlu memasang aplikasi?', 'uvasara' ), 'a' => __( 'Tidak. Tamu memindai QR dan langsung memotret dari peramban ponsel.', 'uvasara' ) ),
 			array( 'q' => __( 'Kapan dan bagaimana saya membayar?', 'uvasara' ), 'a' => __( 'Pratinjau dapat dibuat sebelum memilih paket berbayar. Saat undangan siap dipublikasikan, pilih paket, transfer ke rekening yang tertera, lalu unggah bukti transfer di halaman pesanan. Pembayaran diverifikasi oleh tim, lalu paket aktif.', 'uvasara' ) ),
 		);
@@ -146,8 +146,8 @@ function uvasara_get_faq( $group = 'umum' ) {
 	$addon   = class_exists( 'UDB_Bayar' ) ? UDB_Bayar::addon_rate() : 30;
 	$bank    = class_exists( 'UDB_Bayar' ) ? UDB_Bayar::bank() : array( 'bank' => 'BCA', 'nama' => '' );
 	/* translators: 1: bank, 2: WhatsApp or email */
-	$pesan   = sprintf( __( 'Coba gratis tanpa daftar: pilih jenis undangan dan isi di portal. Saat menekan Publikasikan, Anda membuat akun lalu memilih paket. Transfer ke rekening %1$s yang tertera, unggah bukti transfer, dan paket aktif setelah kami verifikasi (biasanya kurang dari 1 × 24 jam). Konfirmasi pembayaran, request tampilan, dan revisi bisa lewat %2$s; paket Titanium sudah termasuk satu putaran revisi konten.', 'uvasara' ), $bank['bank'], $kontak );
-	$beda    = __( 'Bronze untuk undangan hemat yang siap dibagikan, Silver menambah amplop digital, galeri slide, dan pantauan kunjungan, Gold menambah Kamera Tamu dan galeri foto tamu, Titanium menambah pengisian undangan oleh tim kami.', 'uvasara' );
+	$pesan   = sprintf( __( 'Coba gratis tanpa daftar: pilih jenis undangan dan isi di portal. Saat menekan Publikasikan, Anda membuat akun lalu memilih paket. Transfer ke rekening %1$s yang tertera, unggah bukti transfer, dan paket aktif setelah kami verifikasi (biasanya kurang dari 1 × 24 jam). Konfirmasi pembayaran, request tampilan, dan revisi bisa lewat %2$s; paket Papat sudah termasuk satu putaran revisi konten.', 'uvasara' ), $bank['bank'], $kontak );
+	$beda    = __( 'Siki untuk undangan hemat yang siap dibagikan, Kalih menambah amplop digital, galeri slide, dan pantauan kunjungan, Tige menambah Kamera Tamu dan galeri foto tamu, Papat menambah pengisian undangan oleh tim kami.', 'uvasara' );
 	if ( class_exists( 'UDB_Paket' ) ) {
 		$parts = array();
 		foreach ( UDB_Paket::all() as $key => $pk ) {
@@ -167,13 +167,13 @@ function uvasara_get_faq( $group = 'umum' ) {
 		array( 'q' => __( 'Berapa lama undangan aktif?', 'uvasara' ), 'a' => uvasara_opt( 'kebijakan_aktif' ) ),
 		array( 'q' => __( 'Berapa lama foto disimpan setelah acara?', 'uvasara' ), 'a' => uvasara_opt( 'kebijakan_foto' ) ),
 		/* translators: 1: max camera guests, 2: max photos, 3: photos per guest */
-		array( 'q' => __( 'Berapa batas Kamera Tamu?', 'uvasara' ), 'a' => ( $limit ? sprintf( /* translators: %s: limit sentence */ __( 'Untuk paket yang menyertakan Kamera Tamu (Gold dan Titanium): %s', 'uvasara' ), $limit ) . ' ' : '' ) . __( 'Jumlah tamu undangan tidak dibatasi; tautan bisa dibagikan ke siapa saja, termasuk tautan personal per tamu.', 'uvasara' ) ),
+		array( 'q' => __( 'Berapa batas Kamera Tamu?', 'uvasara' ), 'a' => ( $limit ? sprintf( /* translators: %s: limit sentence */ __( 'Untuk paket yang menyertakan Kamera Tamu (Tige dan Papat): %s', 'uvasara' ), $limit ) . ' ' : '' ) . __( 'Jumlah tamu undangan tidak dibatasi; tautan bisa dibagikan ke siapa saja, termasuk tautan personal per tamu.', 'uvasara' ) ),
 		array( 'q' => __( 'Siapa yang bisa melihat foto yang dikirim?', 'uvasara' ), 'a' => __( 'Foto dari tamu tampil di galeri halaman undangan, sehingga dapat dilihat oleh siapa pun yang membuka tautan undangan. Secara bawaan galeri baru terbuka setelah kamera ditutup; pemilik undangan bisa memilih menampilkannya langsung selama acara. Pemilik undangan selalu dapat melihat, menyembunyikan, atau menghapus foto kapan saja. Untuk meminta foto Anda dihapus, hubungi pemilik undangan atau tim Uvasara.', 'uvasara' ) ),
 		array( 'q' => __( 'Kapan saya membayar?', 'uvasara' ), 'a' => __( 'Pratinjau dapat dibuat sebelum memilih paket berbayar. Pembayaran dilakukan saat Anda siap mempublikasikan undangan.', 'uvasara' ) ),
 		/* translators: %s: WhatsApp or email */
 		array( 'q' => __( 'Bagaimana cara pesan, dan apakah request tampilan dan revisi bisa lewat WhatsApp?', 'uvasara' ), 'a' => $pesan ),
 		array( 'q' => __( 'Berapa lama proses pengerjaan undangan?', 'uvasara' ), 'a' => uvasara_opt( 'kebijakan_kerja' ) ),
-		array( 'q' => __( 'Apa beda paket Bronze, Silver, Gold, dan Titanium?', 'uvasara' ), 'a' => $beda ),
+		array( 'q' => __( 'Apa beda paket Siki, Kalih, Tige, dan Papat?', 'uvasara' ), 'a' => $beda ),
 		array( 'q' => __( 'Apakah Uvasara hanya untuk acara di Bali?', 'uvasara' ), 'a' => __( 'Tidak. Uvasara memiliki fitur yang relevan untuk acara di Bali, seperti panduan RAB pernikahan adat Bali dan Wariga, tetapi undangan digitalnya dapat dipakai di mana saja dengan zona waktu WIB, WITA, atau WIT, untuk semua jenis acara yang tersedia di editor.', 'uvasara' ) ),
 		array( 'q' => __( 'Bagaimana kebijakan refund?', 'uvasara' ), 'a' => uvasara_opt( 'kebijakan_refund' ) ),
 		/* translators: %d: commission percentage */

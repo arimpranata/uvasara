@@ -86,6 +86,35 @@ function uvasara_blog_image( $src, $post_id, $title ) {
 	return (int) $id;
 }
 
+/* Sekali jalan (1.19.1): nama paket baru di artikel bawaan yang sudah terpasang dan jawaban FAQ tersimpan. */
+add_action(
+	'admin_init',
+	function () {
+		if ( get_option( 'uvasara_nama_paket_v1' ) || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+			return;
+		}
+		update_option( 'uvasara_nama_paket_v1', 1 );
+		$ganti = array(
+			'<strong>Silver</strong>'     => '<strong>Kalih</strong>',
+			'<strong>Gold</strong>'       => '<strong>Tige</strong>',
+			'<strong>Titanium</strong>'   => '<strong>Papat</strong>',
+			'paket Gold ke atas'          => 'paket Tige ke atas',
+			'paket Gold dan Titanium'     => 'paket Tige dan Papat',
+		);
+		foreach ( uvasara_blog_posts() as $a ) {
+			$p   = get_page_by_path( $a['slug'], OBJECT, 'post' );
+			$new = $p ? strtr( $p->post_content, $ganti ) : '';
+			if ( $p && $new !== $p->post_content ) {
+				wp_update_post( wp_slash( array( 'ID' => $p->ID, 'post_content' => $new ) ) );
+			}
+		}
+		$teks = get_theme_mod( 'uvasara_kebijakan_kerja' );
+		if ( is_string( $teks ) && '' !== $teks ) {
+			set_theme_mod( 'uvasara_kebijakan_kerja', preg_replace( array( '/\bBronze\b/', '/\bSilver\b/', '/\bGold\b/', '/\bTitanium\b/' ), array( 'Siki', 'Kalih', 'Tige', 'Papat' ), $teks ) );
+		}
+	}
+);
+
 function uvasara_blog_install() {
 	uvasara_blog_setup_pages();
 	$links = array(
