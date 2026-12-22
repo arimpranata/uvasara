@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 
 class UDB_Bayar {
 
-	const DB_VERSION  = '2';
+	const DB_VERSION  = '3';
 	const PDP_VERSION = '2026-11-12';
 	const GUEST_META  = '_udb_tamu';
 	const ORDER_META  = '_udb_pesanan';
@@ -71,6 +71,10 @@ class UDB_Bayar {
 			harga int(10) unsigned NOT NULL DEFAULT 0,
 			diskon int(10) unsigned NOT NULL DEFAULT 0,
 			voucher varchar(32) NOT NULL DEFAULT '',
+			promo varchar(80) NOT NULL DEFAULT '',
+			promo_diskon int(10) unsigned NOT NULL DEFAULT 0,
+			promo_gabung tinyint(1) unsigned NOT NULL DEFAULT 0,
+			promo_akhir datetime NULL,
 			status varchar(12) NOT NULL DEFAULT 'menunggu',
 			bukti varchar(80) NOT NULL DEFAULT '',
 			pengirim varchar(100) NOT NULL DEFAULT '',
@@ -416,20 +420,22 @@ class UDB_Bayar {
 
 	public static function create( $user_id, $post_id, $key, $jenis ) {
 		global $wpdb;
-		$kode = self::new_kode();
+		$kode  = self::new_kode();
+		$base  = self::price( $key, $jenis, $post_id );
+		$promo = UDB_Promo::columns( $key, $jenis, $base );
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			self::table(),
-			array(
+			array_merge( $promo, array(
 				'kode'    => $kode,
 				'user_id' => (int) $user_id,
 				'post_id' => (int) $post_id,
 				'paket'   => $key,
 				'jenis'   => $jenis,
-				'jumlah'  => self::price( $key, $jenis, $post_id ),
-				'harga'   => self::price( $key, $jenis, $post_id ),
+				'jumlah'  => $base - $promo['promo_diskon'],
+				'harga'   => $base,
 				'status'  => 'menunggu',
 				'dibuat'  => current_time( 'mysql', true ),
-			)
+			) )
 		);
 		return self::get( $kode );
 	}
@@ -520,6 +526,8 @@ class UDB_Bayar {
 		}
 		if ( $is_post ) {
 			self::handle_order_post( $order );
+		} else {
+			$order = UDB_Promo::sync( $order );
 		}
 		UDB_Portal::render_page( 'pesanan', sprintf( __( 'Pesanan %s', 'undangan-digital-bali' ), $order->kode ), array( 'order' => $order ) );
 	}
@@ -815,7 +823,7 @@ class UDB_Bayar {
 						<td><?php echo $u ? esc_html( $u->display_name ) . '<br><small>' . esc_html( $u->user_email ) . '</small>' : '—'; ?></td>
 						<td><?php echo esc_html( self::jenis_label( $r->jenis ) . ' · ' . ( $paket[ $r->paket ]['nama'] ?? $r->paket ) ); ?>
 							<?php if ( $r->post_id ) : ?><br><small><a href="<?php echo esc_url( UDB_Portal::url( 'edit/' . $r->post_id ) ); ?>"><?php echo esc_html( get_the_title( $r->post_id ) ); ?></a></small><?php endif; ?></td>
-						<td><?php echo esc_html( UDB_Paket::rupiah( $r->jumlah ) ); ?><?php echo $r->voucher ? '<br><small>' . esc_html( sprintf( __( 'Voucher %1$s (−%2$s)', 'undangan-digital-bali' ), $r->voucher, UDB_Paket::rupiah( $r->diskon ) ) ) . '</small>' : ''; ?></td>
+						<td><?php echo esc_html( UDB_Paket::rupiah( $r->jumlah ) ); ?><?php echo (int) $r->promo_diskon ? '<br><small>' . esc_html( sprintf( __( '%1$s (−%2$s)', 'undangan-digital-bali' ), $r->promo, UDB_Paket::rupiah( $r->promo_diskon ) ) ) . '</small>' : ''; ?><?php echo $r->voucher ? '<br><small>' . esc_html( sprintf( __( 'Voucher %1$s (−%2$s)', 'undangan-digital-bali' ), $r->voucher, UDB_Paket::rupiah( $r->diskon ) ) ) . '</small>' : ''; ?></td>
 						<td><?php if ( $r->bukti ) : ?><a href="<?php echo esc_url( UDB_Portal::url( 'bukti/' . $r->id ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Lihat bukti', 'undangan-digital-bali' ); ?></a><br><small><?php echo esc_html( $r->pengirim ); ?></small><?php else : ?>—<?php endif; ?></td>
 						<td><?php echo esc_html( $labels[ $r->status ] ?? $r->status ); ?><?php echo $r->catatan ? '<br><small>' . esc_html( $r->catatan ) . '</small>' : ''; ?></td>
 						<td>

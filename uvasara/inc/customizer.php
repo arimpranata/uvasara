@@ -48,7 +48,7 @@ function uvasara_defaults() {
 
 		'kebijakan_aktif'    => __( 'Undangan tetap aktif dan bisa dibuka tamu minimal 12 bulan setelah tanggal acara.', 'uvasara' ),
 		'kebijakan_foto'     => __( 'Foto dari Kamera Tamu disimpan minimal 6 bulan setelah acara. Unduh semua foto (.zip) dari menu Galeri Foto sebelum masa itu berakhir.', 'uvasara' ),
-		'kebijakan_kerja'    => __( 'Paket Pratinjau, Silver, dan Gold Anda isi sendiri di portal dan langsung jadi. Untuk Titanium, tim kami menyelesaikan undangan dalam 1–3 hari kerja setelah data lengkap kami terima.', 'uvasara' ),
+		'kebijakan_kerja'    => __( 'Paket Pratinjau, Bronze, Silver, dan Gold Anda isi sendiri di portal dan langsung jadi. Untuk Titanium, tim kami menyelesaikan undangan dalam 1–3 hari kerja setelah data lengkap kami terima.', 'uvasara' ),
 		'kebijakan_refund'   => __( 'Pembayaran dapat dikembalikan penuh bila undangan belum dipublikasikan dan permintaan diajukan paling lambat 7 hari setelah pembayaran. Setelah undangan terbit, pembayaran tidak dapat dikembalikan.', 'uvasara' ),
 
 		'cookie_enabled'=> true,
@@ -73,6 +73,7 @@ function uvasara_default_packages() {
 	$shots = function_exists( 'uvk_opt' ) ? (int) uvk_opt( 'shots' ) : 15;
 	return implode( "\n", array(
 		__( 'Pratinjau|0|Coba dulu sebelum memilih paket.|Satu undangan; Lihat pratinjau di ponsel; RAB Pernikahan nikah; Tanpa kartu atau pembayaran', 'uvasara' ),
+		__( 'Bronze|99000|Undangan hemat yang siap dibagikan.|Publikasi undangan; RSVP & buku tamu; Musik, peta, hitung mundur', 'uvasara' ),
 		__( 'Silver|299000|Undangan siap dibagikan ke semua tamu.|Publikasi undangan; Tautan personal & konfirmasi WhatsApp; Lokasi dan rangkaian acara', 'uvasara' ),
 		/* translators: %d: photos per guest */
 		sprintf( __( 'Gold*|599000|Undangan plus album foto dari tamu.|Semua fitur Silver; QR kamera tamu, %d foto per tamu; Galeri di halaman undangan; Unduh semua foto', 'uvasara' ), $shots ),
@@ -159,6 +160,46 @@ function uvasara_promo_end_timestamp() {
 }
 
 /**
+ * Harga tampil sebuah paket, termasuk promo otomatis dari plugin.
+ *
+ * @return array { normal, akhir, nama (nama promo, '' bila tidak ada) }
+ */
+function uvasara_paket_price( $key, $jenis = 'paket' ) {
+	if ( class_exists( 'UDB_Promo' ) ) {
+		return UDB_Promo::price( $key, $jenis );
+	}
+	$n = class_exists( 'UDB_Bayar' ) ? UDB_Bayar::price( $key, $jenis ) : 0;
+	return array( 'normal' => $n, 'akhir' => $n, 'nama' => '' );
+}
+
+/** Harga untuk tabel: harga promo dengan harga normal dicoret. */
+function uvasara_paket_price_html( $key, $jenis = 'paket' ) {
+	$p = uvasara_paket_price( $key, $jenis );
+	return ( $p['akhir'] < $p['normal'] ? '<s class="harga-was">' . esc_html( uvasara_rupiah( $p['normal'] ) ) . '</s> ' : '' ) . esc_html( uvasara_rupiah( $p['akhir'] ) );
+}
+
+/** Apakah penjualan paket ini menghasilkan komisi mitra. */
+function uvasara_paket_komisi( $key ) {
+	return ! method_exists( 'UDB_Paket', 'komisi' ) || UDB_Paket::komisi( $key );
+}
+
+/**
+ * Isi bilah promo: promo otomatis yang aktif (Undangan → Promo), atau bilah manual dari Customizer.
+ *
+ * @return array|null { label, badge, end (ms, 0 = tanpa hitung mundur) }
+ */
+function uvasara_promo_bar() {
+	$p = class_exists( 'UDB_Promo' ) ? UDB_Promo::bar() : null;
+	if ( $p ) {
+		return array( 'label' => $p['nama'], 'badge' => $p['label'], 'end' => (int) $p['akhir'] );
+	}
+	if ( uvasara_opt( 'promo_enabled' ) && uvasara_promo_end_timestamp() > time() * 1000 ) {
+		return array( 'label' => uvasara_opt( 'promo_label' ), 'badge' => uvasara_opt( 'promo_percent' ), 'end' => uvasara_promo_end_timestamp() );
+	}
+	return null;
+}
+
+/**
  * URL for the main "create album" CTA.
  */
 function uvasara_cta_url() {
@@ -200,7 +241,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 	) );
 
 	$sections = array(
-		'uvasara_promo'   => __( 'Bilah Promo', 'uvasara' ),
+		'uvasara_promo'   => __( 'Bilah Promo (manual, bila tidak ada promo di Undangan → Promo)', 'uvasara' ),
 		'uvasara_hero'    => __( 'Beranda — Hero', 'uvasara' ),
 		'uvasara_video'   => __( 'Beranda — Video & Statistik', 'uvasara' ),
 		'uvasara_pricing' => __( 'Harga', 'uvasara' ),

@@ -68,6 +68,13 @@ Bila plugin Undangan Digital Bali aktif:
 Kamera Tamu & galeri foto undangan diatur oleh plugin Uvasara Kamera Tamu.
 
 == Changelog ==
+= 1.19.0 =
+* Halaman harga: paket Bronze, harga coret saat promo, dan Pratinjau gratis sebagai baris pembuka.
+* Bilah promo dan hitung mundur otomatis mengikuti promo aktif di Undangan → Promo; cache dibersihkan saat promo mulai dan berakhir.
+* Halaman baru "Kerja Sama" untuk WO, EO, dan usaha lain dengan formulir permintaan penawaran.
+* Program Mitra: paket Bronze ditandai tanpa komisi.
+* Pembaruan dari GitHub kini mencakup semua paket Uvasara yang terpasang.
+
 = 1.18.1 =
 * Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.
 

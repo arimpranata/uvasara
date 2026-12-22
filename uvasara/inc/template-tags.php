@@ -203,7 +203,7 @@ function uvasara_menu( $location, $class = 'menu' ) {
 			__( 'Cara Kerja', 'uvasara' ) => uvasara_fitur_url() . '#cara-kerja',
 			__( 'Harga', 'uvasara' )      => $harga,
 			__( 'Tanya Jawab', 'uvasara' ) => $home . '#tanya',
-		) + ( class_exists( 'UDB_Mitra' ) ? array( __( 'Program Mitra', 'uvasara' ) => uvasara_mitra_url() ) : array() ) + ( $biaya ? array( __( 'RAB Pernikahan Bali', 'uvasara' ) => $biaya ) : array() ),
+		) + ( class_exists( 'UDB_Mitra' ) ? array( __( 'Program Mitra', 'uvasara' ) => uvasara_mitra_url() ) : array() ) + ( class_exists( 'UDB_Leads' ) ? array( __( 'Kerja Sama WO & EO', 'uvasara' ) => uvasara_b2b_url() ) : array() ) + ( $biaya ? array( __( 'RAB Pernikahan Bali', 'uvasara' ) => $biaya ) : array() ),
 		'footer_acara'  => array(
 			__( 'Pernikahan', 'uvasara' )          => uvasara_contoh_url() . '#pernikahan',
 			__( 'Upacara Adat Bali', 'uvasara' )   => uvasara_contoh_url() . '#upacara',

@@ -466,3 +466,5 @@
 .pt-btn--ghost { background: rgba(255,255,255,.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .udb-stats b { background: linear-gradient(100deg, #8e6730, #b0604d 60%, #7b5ca6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .pt-pill--batal { background: #efebe8; color: #6b5c50; }
+
+.pt-plan__promo { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #fbe9e5; color: #9b3b26; font-size: 12px; font-weight: 700; }

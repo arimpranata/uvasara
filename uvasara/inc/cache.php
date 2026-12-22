@@ -62,6 +62,8 @@ add_action(
 );
 add_action( 'upgrader_process_complete', 'uvasara_purge_all_caches', 20, 0 );
 add_action( 'after_switch_theme', 'uvasara_purge_all_caches' );
+add_action( 'udb_promo_berubah', 'uvasara_purge_all_caches', 10, 0 ); // Harga promo mulai, berakhir, atau diubah.
+add_action( 'update_option_udb_settings', 'uvasara_purge_all_caches', 10, 0 ); // Harga paket diubah.
 
 add_action(
 	'admin_bar_menu',

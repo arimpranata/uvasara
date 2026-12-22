@@ -57,7 +57,7 @@ $udb_can_pub   = current_user_can( 'manage_options' ) || ( current_user_can( 'pu
 		<span>
 			<?php
 			$udb_on = array();
-			foreach ( array( 'publish' => __( 'Publikasi', 'undangan-digital-bali' ), 'kamera' => __( 'Kamera Tamu', 'undangan-digital-bali' ), 'bantuan' => __( 'Bantuan tim', 'undangan-digital-bali' ) ) as $udb_f => $udb_label ) {
+			foreach ( array( 'publish' => __( 'Publikasi', 'undangan-digital-bali' ), 'lengkap' => __( 'Amplop digital, galeri slide & pantauan', 'undangan-digital-bali' ), 'kamera' => __( 'Kamera Tamu', 'undangan-digital-bali' ), 'bantuan' => __( 'Bantuan tim', 'undangan-digital-bali' ) ) as $udb_f => $udb_label ) {
 				$udb_on[] = ( UDB_Paket::allows( $udb_post->ID, $udb_f ) ? '✓ ' : '✕ ' ) . $udb_label;
 			}
 			/* translators: 1: package, 2: features */
@@ -77,7 +77,7 @@ $udb_can_pub   = current_user_can( 'manage_options' ) || ( current_user_can( 'pu
 			<?php if ( $udb_open && 'menunggu' !== $udb_open->status ) : ?>
 				<a class="pt-link" href="<?php echo esc_url( UDB_Bayar::url( $udb_open ) ); ?>"><?php echo esc_html( UDB_Bayar::status_labels()[ $udb_open->status ] ); ?> · <?php echo esc_html( $udb_open->kode ); ?></a>
 			<?php else : ?>
-				<a class="pt-link" href="<?php echo esc_url( UDB_Paket::upgrade_url( $udb_post->ID, UDB_Paket::allows( $udb_post->ID, 'publish' ) ? 'gold' : 'silver' ) ); ?>"><?php echo UDB_Paket::allows( $udb_post->ID, 'publish' ) ? esc_html__( 'Naik paket', 'undangan-digital-bali' ) : esc_html__( 'Pilih paket', 'undangan-digital-bali' ); ?></a>
+				<a class="pt-link" href="<?php echo esc_url( UDB_Paket::upgrade_url( $udb_post->ID, UDB_Paket::allows( $udb_post->ID, 'publish' ) ? ( UDB_Paket::allows( $udb_post->ID, 'lengkap' ) ? 'gold' : 'silver' ) : 'silver' ) ); ?>"><?php echo UDB_Paket::allows( $udb_post->ID, 'publish' ) ? esc_html__( 'Naik paket', 'undangan-digital-bali' ) : esc_html__( 'Pilih paket', 'undangan-digital-bali' ); ?></a>
 			<?php endif; ?>
 		<?php endif; ?>
 	</div>

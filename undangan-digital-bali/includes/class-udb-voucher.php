@@ -176,9 +176,23 @@ class UDB_Voucher {
 			return $v;
 		}
 		global $wpdb;
-		$base = (int) ( $order->harga ? $order->harga : $order->jumlah );
-		$disc = self::discount( $v, $base );
-		$wpdb->update( UDB_Bayar::table(), array( 'voucher' => $v->kode, 'harga' => $base, 'diskon' => $disc, 'jumlah' => $base - $disc ), array( 'id' => $order->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$base  = (int) ( $order->harga ? $order->harga : $order->jumlah );
+		$set   = array( 'voucher' => $v->kode, 'harga' => $base );
+		$promo = (int) $order->promo_diskon;
+		if ( $promo && (int) $order->promo_gabung ) {
+			$disc = self::discount( $v, $base - $promo ); // Digabung: voucher dihitung dari harga promo.
+		} else {
+			$disc = self::discount( $v, $base );
+			if ( $promo && $disc <= $promo ) {
+				/* translators: 1: promo name, 2: promo discount */
+				return new WP_Error( 'promo', sprintf( __( 'Pesanan ini sudah mendapat %1$s (hemat %2$s), lebih besar atau sama dengan voucher ini. Keduanya tidak bisa digabung.', 'undangan-digital-bali' ), $order->promo, UDB_Paket::rupiah( $promo ) ) );
+			}
+			if ( $promo ) {
+				$set  += array( 'promo' => '', 'promo_diskon' => 0, 'promo_gabung' => 0, 'promo_akhir' => null );
+				$promo = 0; // Voucher lebih besar: menggantikan promo.
+			}
+		}
+		$wpdb->update( UDB_Bayar::table(), $set + array( 'diskon' => $disc, 'jumlah' => $base - $promo - $disc ), array( 'id' => $order->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		// Voucher milik reseller: pembeli dicatat sebagai rujukannya (bila belum punya perujuk).
 		if ( (int) $v->mitra_id && class_exists( 'UDB_Mitra' ) && (int) $v->mitra_id !== (int) $order->user_id && ! get_user_meta( $order->user_id, UDB_Mitra::REF_META, true ) && UDB_Mitra::is_active( $v->mitra_id ) ) {
 			update_user_meta( $order->user_id, UDB_Mitra::REF_META, (int) $v->mitra_id );
@@ -189,7 +203,8 @@ class UDB_Voucher {
 	public static function remove( $order ) {
 		global $wpdb;
 		$base = (int) ( $order->harga ? $order->harga : $order->jumlah );
-		$wpdb->update( UDB_Bayar::table(), array( 'voucher' => '', 'diskon' => 0, 'jumlah' => $base ), array( 'id' => $order->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$set  = (int) $order->promo_diskon ? array( 'promo_diskon' => (int) $order->promo_diskon ) : UDB_Promo::columns( $order->paket, $order->jenis, $base );
+		$wpdb->update( UDB_Bayar::table(), $set + array( 'voucher' => '', 'diskon' => 0, 'jumlah' => $base - $set['promo_diskon'] ), array( 'id' => $order->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		return UDB_Bayar::get( $order->id );
 	}
 

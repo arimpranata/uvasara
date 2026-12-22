@@ -16,11 +16,12 @@
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#isi"><?php esc_html_e( 'Lompat ke isi', 'uvasara' ); ?></a>
 
-<?php if ( uvasara_opt( 'promo_enabled' ) && uvasara_promo_end_timestamp() > time() * 1000 ) : ?>
+<?php $uvasara_bar = uvasara_promo_bar(); ?>
+<?php if ( $uvasara_bar ) : ?>
 	<div class="promo" data-promo>
-		<span class="promo__text"><?php echo esc_html( uvasara_opt( 'promo_label' ) ); ?></span>
-		<span class="promo__badge"><?php echo esc_html( uvasara_opt( 'promo_percent' ) ); ?></span>
-		<span class="promo__timer"><?php esc_html_e( 'Berakhir dalam', 'uvasara' ); ?> <b data-promo-timer>--:--:--</b></span>
+		<span class="promo__text"><?php echo esc_html( $uvasara_bar['label'] ); ?></span>
+		<span class="promo__badge"><?php echo esc_html( $uvasara_bar['badge'] ); ?></span>
+		<?php if ( $uvasara_bar['end'] ) : ?><span class="promo__timer"><?php esc_html_e( 'Berakhir dalam', 'uvasara' ); ?> <b data-promo-timer>--:--:--</b></span><?php endif; ?>
 		<a class="promo__cta" href="<?php echo esc_url( uvasara_harga_url() ); ?>"><?php echo esc_html( uvasara_opt( 'promo_cta' ) ); ?> <?php echo uvasara_icon( 'arrow' ); // phpcs:ignore ?></a>
 	</div>
 <?php endif; ?>

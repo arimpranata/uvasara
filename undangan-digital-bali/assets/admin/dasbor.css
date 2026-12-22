@@ -80,3 +80,4 @@
 .udb-adm__list li:first-child { border-top: 0; }
 .udb-adm__list small { color: var(--d-muted); white-space: nowrap; }
 .udb-adm__danger { border-color: #f1cbbd; background: linear-gradient(160deg, #fff, #fdf5f2); }
+.udb-pill--terjadwal { background: #fdf3dc; color: #7a5a00; }

@@ -420,7 +420,7 @@ class UDB_Portal {
 			'created'         => array( 'success', __( 'Undangan dibuat. Silakan lengkapi isinya, lalu publikasikan.', 'undangan-digital-bali' ) ),
 			'saved'           => array( 'success', __( 'Perubahan disimpan.', 'undangan-digital-bali' ) ),
 			'published'       => array( 'success', __( 'Undangan dipublikasikan dan siap dibagikan.', 'undangan-digital-bali' ) ),
-			'need-paket'      => array( 'error', __( 'Perubahan disimpan, tetapi paket Pratinjau belum termasuk publikasi. Pilih paket Silver atau lebih tinggi untuk menerbitkan undangan.', 'undangan-digital-bali' ) ),
+			'need-paket'      => array( 'error', __( 'Perubahan disimpan, tetapi paket Pratinjau belum termasuk publikasi. Pilih paket Bronze atau lebih tinggi untuk menerbitkan undangan.', 'undangan-digital-bali' ) ),
 			'no-publish'      => array( 'error', __( 'Perubahan disimpan, tetapi akun Anda belum dapat menerbitkan undangan. Hubungi admin.', 'undangan-digital-bali' ) ),
 			'unpublished'     => array( 'info', __( 'Undangan dikembalikan menjadi draf dan tidak bisa dibuka tamu.', 'undangan-digital-bali' ) ),
 			'imported'        => array( 'success', __( 'Data undangan berhasil diimpor.', 'undangan-digital-bali' ) ),

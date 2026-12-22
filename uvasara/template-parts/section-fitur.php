@@ -89,6 +89,7 @@ $li     = function ( $items ) use ( $check ) {
 						<h3 class="bento__title"><?php echo esc_html( sprintf( __( 'Jual undangan, dapat %d%% komisi', 'uvasara' ), $kom ) ); ?></h3>
 						<p><?php esc_html_e( 'Untuk WO, fotografer, sanggar, atau siapa saja. Bagikan tautan atau pesankan undangan untuk klien; komisi tercatat otomatis.', 'uvasara' ); ?></p>
 						<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( uvasara_mitra_url() ); ?>"><?php esc_html_e( 'Gabung jadi mitra', 'uvasara' ); ?></a>
+						<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( uvasara_b2b_url() ); ?>"><?php esc_html_e( 'Kerja sama WO & EO', 'uvasara' ); ?></a>
 					</div>
 					<?php get_template_part( 'template-parts/visual', null, array( 'v' => 'reseller' ) ); ?>
 				</article>

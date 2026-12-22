@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 class UDB_Mitra {
 
 	const DB_VERSION  = '1';
-	const PDP_VERSION = '2026-11-12';
+	const PDP_VERSION = '2026-12-22';
 	const META        = '_udb_mitra';
 	const CODE_META   = '_udb_mitra_kode';
 	const CLICK_META  = '_udb_mitra_klik';
@@ -217,6 +217,9 @@ class UDB_Mitra {
 	/* ------------------------------------------------------------------ */
 
 	public static function commission( $order ) {
+		if ( ! UDB_Paket::komisi( $order->paket ) ) {
+			return; // Paket hemat (Bronze) dijual tanpa komisi mitra.
+		}
 		$buyer = (int) $order->user_id;
 		$ref   = (int) get_user_meta( $buyer, self::REF_META, true );
 		$mitra = ( $ref && $ref !== $buyer && self::is_active( $ref ) ) ? $ref : ( self::is_active( $buyer ) ? $buyer : 0 );
@@ -351,6 +354,17 @@ class UDB_Mitra {
 
 	public static function admin_menu() {
 		add_submenu_page( 'edit.php?post_type=' . UDB_POST_TYPE, __( 'Reseller & Komisi', 'undangan-digital-bali' ), __( 'Reseller', 'undangan-digital-bali' ), 'manage_options', 'udb-mitra', array( __CLASS__, 'admin_page' ) );
+	}
+
+	/** Nama paket tanpa komisi, mis. "Bronze" ('' bila semua paket berkomisi). */
+	public static function excluded() {
+		$out = array();
+		foreach ( UDB_Paket::all() as $k => $p ) {
+			if ( (int) $p['harga'] > 0 && ! UDB_Paket::komisi( $k ) ) {
+				$out[] = $p['nama'];
+			}
+		}
+		return implode( ', ', $out );
 	}
 
 	/** Komisi untuk satu mitra: persen khusus bila diatur admin, selain itu persen umum. */

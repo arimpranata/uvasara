@@ -1,8 +1,9 @@
 <?php
 /**
- * Paket per undangan: Pratinjau, Silver, Gold, Titanium.
+ * Paket per undangan: Pratinjau, Bronze, Silver, Gold, Titanium.
  *
- * Fitur undangan aktif otomatis sesuai paketnya: publikasi mulai Silver, Kamera Tamu mulai Gold,
+ * Fitur undangan aktif otomatis sesuai paketnya: publikasi mulai Bronze, amplop digital,
+ * galeri slide, dan pantauan kunjungan mulai Silver, Kamera Tamu mulai Gold,
  * bantuan pengisian oleh tim di Titanium. Paket diatur administrator setelah pembayaran diterima
  * (kotak "Paket" di editor portal). Undangan milik administrator selalu mendapat semua fitur.
  *
@@ -54,7 +55,7 @@ class UDB_Paket {
 	/**
 	 * Daftar paket. Harga bisa diubah di Undangan → Pengaturan.
 	 *
-	 * @return array[] key => { nama, harga, ringkas, poin[], fitur{publish,kamera,bantuan}, unggulan }
+	 * @return array[] key => { nama, harga, ringkas, poin[], fitur{publish,lengkap,kamera,bantuan}, unggulan, komisi (false = tanpa komisi mitra) }
 	 */
 	public static function all() {
 		$paket = array(
@@ -63,15 +64,24 @@ class UDB_Paket {
 				'harga'    => 0,
 				'ringkas'  => 'Coba dulu sebelum memilih paket.',
 				'poin'     => array( 'Buat undangan dari 16 jenis acara', 'Pratinjau langsung di bingkai ponsel', 'RAB Pernikahan & Kalender Wariga', 'Tanpa kartu atau pembayaran' ),
-				'fitur'    => array( 'publish' => false, 'kamera' => false, 'bantuan' => false ),
+				'fitur'    => array( 'publish' => false, 'lengkap' => true, 'kamera' => false, 'bantuan' => false ), // Pratinjau memperlihatkan semua bagian.
 				'unggulan' => false,
+			),
+			'bronze'    => array(
+				'nama'     => 'Bronze',
+				'harga'    => 99000,
+				'ringkas'  => 'Undangan hemat yang siap dibagikan.',
+				'poin'     => array( 'Semua jenis acara & gaya desain', 'Publikasi undangan dengan tautan sendiri', 'RSVP, buku tamu & tautan personal', 'Musik, peta lokasi, hitung mundur' ),
+				'fitur'    => array( 'publish' => true, 'lengkap' => false, 'kamera' => false, 'bantuan' => false ),
+				'unggulan' => false,
+				'komisi'   => false,
 			),
 			'silver'    => array(
 				'nama'     => 'Silver',
 				'harga'    => 299000,
 				'ringkas'  => 'Undangan siap dibagikan ke semua tamu.',
-				'poin'     => array( 'Semua fitur Pratinjau', 'Publikasi undangan dengan tautan sendiri', 'Tautan personal & konfirmasi WhatsApp', 'Musik, peta lokasi, hitung mundur' ),
-				'fitur'    => array( 'publish' => true, 'kamera' => false, 'bantuan' => false ),
+				'poin'     => array( 'Semua fitur Bronze', 'Amplop digital & QRIS', 'Galeri foto slide', 'Pantau siapa yang membuka undangan' ),
+				'fitur'    => array( 'publish' => true, 'lengkap' => true, 'kamera' => false, 'bantuan' => false ),
 				'unggulan' => false,
 			),
 			'gold'      => array(
@@ -79,7 +89,7 @@ class UDB_Paket {
 				'harga'    => 599000,
 				'ringkas'  => 'Undangan plus album foto dari para tamu.',
 				'poin'     => array( 'Semua fitur Silver', 'Kamera Tamu lewat QR, tanpa aplikasi', 'Galeri foto tamu di halaman undangan', 'Kelola & unduh semua foto (.zip)' ),
-				'fitur'    => array( 'publish' => true, 'kamera' => true, 'bantuan' => false ),
+				'fitur'    => array( 'publish' => true, 'lengkap' => true, 'kamera' => true, 'bantuan' => false ),
 				'unggulan' => true,
 			),
 			'titanium'  => array(
@@ -87,11 +97,11 @@ class UDB_Paket {
 				'harga'    => 1500000,
 				'ringkas'  => 'Kami siapkan, Anda tinggal memeriksa.',
 				'poin'     => array( 'Semua fitur Gold', 'Pengisian undangan oleh tim kami', 'Satu putaran revisi konten', 'Bantuan prioritas lewat WhatsApp' ),
-				'fitur'    => array( 'publish' => true, 'kamera' => true, 'bantuan' => true ),
+				'fitur'    => array( 'publish' => true, 'lengkap' => true, 'kamera' => true, 'bantuan' => true ),
 				'unggulan' => false,
 			),
 		);
-		foreach ( array( 'silver', 'gold', 'titanium' ) as $key ) {
+		foreach ( array( 'bronze', 'silver', 'gold', 'titanium' ) as $key ) {
 			$harga = (int) UDB_Settings::get( 'harga_' . $key, 0 );
 			if ( $harga > 0 ) {
 				$paket[ $key ]['harga'] = $harga;
@@ -104,6 +114,12 @@ class UDB_Paket {
 		return isset( self::all()[ $key ] );
 	}
 
+	/** Apakah penjualan paket ini menghasilkan komisi mitra. */
+	public static function komisi( $key ) {
+		$p = self::all()[ $key ] ?? array();
+		return ! isset( $p['komisi'] ) || $p['komisi'];
+	}
+
 	/** Kunci paket sebuah undangan. */
 	public static function of( $post_id ) {
 		$key = (string) get_post_meta( $post_id, self::META, true );
@@ -114,7 +130,7 @@ class UDB_Paket {
 		return self::all()[ self::of( $post_id ) ];
 	}
 
-	/** Apakah fitur aktif untuk undangan ini (publish | kamera | bantuan). */
+	/** Apakah fitur aktif untuk undangan ini (publish | lengkap | kamera | bantuan). */
 	public static function allows( $post_id, $feature ) {
 		$author = (int) get_post_field( 'post_author', $post_id );
 		if ( $author && user_can( $author, 'manage_options' ) ) {

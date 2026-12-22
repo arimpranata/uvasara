@@ -24,7 +24,7 @@ function uvasara_rank_math_active() {
  * @return array[] key => { label, id (0 = beranda tanpa halaman statis), url, title, desc, keywords[] }
  */
 function uvasara_seo_plan() {
-	$min   = class_exists( 'UDB_Paket' ) ? UDB_Paket::rupiah( UDB_Paket::all()['silver']['harga'] ) : 'Rp299.000';
+	$min   = class_exists( 'UDB_Paket' ) ? UDB_Paket::rupiah( UDB_Paket::all()[ UDB_Paket::min_for( 'publish' ) ]['harga'] ) : 'Rp99.000';
 	$front = (int) get_option( 'page_on_front' );
 	$plan  = array(
 		'beranda' => array(
@@ -64,6 +64,13 @@ function uvasara_seo_plan() {
 		'title'    => sprintf( 'Program Mitra Undangan Digital, Komisi %d%% | Uvasara', class_exists( 'UDB_Mitra' ) ? UDB_Mitra::rate() : 30 ),
 		'desc'     => sprintf( 'Jadi mitra Uvasara: bagikan undangan digital kepada klien dan jaringan Anda, gratis bergabung, komisi %d%% tercatat otomatis dan ditransfer ke rekening Anda.', class_exists( 'UDB_Mitra' ) ? UDB_Mitra::rate() : 30 ),
 		'keywords' => array( 'mitra undangan digital', 'reseller undangan digital', 'program mitra', 'komisi undangan digital' ),
+	);
+	$plan['kerja-sama'] = array(
+		'label'    => __( 'Kerja Sama B2B', 'uvasara' ),
+		'template' => 'page-templates/kerja-sama.php',
+		'title'    => 'Undangan Digital untuk WO, EO & Vendor Acara | Uvasara',
+		'desc'     => 'Kerja sama undangan digital untuk wedding organizer, event organizer, venue, fotografer, percetakan, dan instansi. Ceritakan kebutuhan Anda, kami balas dengan penawaran.',
+		'keywords' => array( 'undangan digital untuk wedding organizer', 'undangan digital event organizer', 'kerja sama undangan digital', 'vendor undangan digital Bali' ),
 	);
 	$blog = (int) get_option( 'page_for_posts' );
 	if ( $blog ) {
@@ -271,11 +278,13 @@ add_filter(
 			if ( (int) $p['harga'] <= 0 ) {
 				continue;
 			}
-			$prices[] = (int) $p['harga'];
+			$harga    = uvasara_paket_price( $key );
+			$harga    = $harga['akhir'] ? $harga['akhir'] : (int) $p['harga'];
+			$prices[] = $harga;
 			$offers[] = array(
 				'@type'         => 'Offer',
 				'name'          => 'Paket ' . $p['nama'],
-				'price'         => (string) (int) $p['harga'],
+				'price'         => (string) $harga,
 				'priceCurrency' => 'IDR',
 				'availability'  => 'https://schema.org/InStock',
 				'url'           => get_permalink() . '#harga',

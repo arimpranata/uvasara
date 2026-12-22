@@ -120,7 +120,7 @@ if ( class_exists( 'UDB_Mitra' ) ) {
 		'items'  => array(
 			__( 'Tautan dan kode mitra sendiri; rujukan berlaku 30 hari', 'uvasara' ),
 			/* translators: %d: commission */
-			sprintf( __( 'Komisi %d%% dari setiap paket dan add-on yang dibayar klien rujukan Anda', 'uvasara' ), $kom ),
+			sprintf( __( 'Komisi %d%% dari paket dan add-on yang dibayar klien rujukan Anda.', 'uvasara' ), $kom ) . uvasara_mitra_exclude_text(),
 			__( 'Pesankan undangan untuk klien dari akun Anda sendiri, komisi tetap tercatat', 'uvasara' ),
 			__( 'Pantau kunjungan, pendaftar, dan komisi di dasbor; komisi ditransfer ke rekening Anda', 'uvasara' ),
 		),

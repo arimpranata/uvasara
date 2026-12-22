@@ -22,12 +22,17 @@ $head = ! isset( $args['head'] ) || $args['head'];
 		<?php endif; ?>
 		<ul class="packages">
 			<?php foreach ( $packages as $p ) : ?>
-				<li class="package reveal<?php echo $p['featured'] ? ' package--featured' : ''; ?>">
+				<?php $pr = $p['price'] && ! empty( $p['key'] ) ? uvasara_paket_price( $p['key'] ) : null; ?>
+				<li class="package reveal<?php echo ( $p['featured'] ? ' package--featured' : '' ) . ( $p['price'] ? '' : ' package--free' ); ?>">
 					<?php if ( $p['featured'] ) : ?>
 						<span class="tag package__tag"><?php esc_html_e( 'Paling lengkap untuk acara', 'uvasara' ); ?></span>
 					<?php endif; ?>
 					<h3 class="package__name"><?php echo esc_html( $p['name'] ); ?></h3>
-					<p class="package__price"><?php echo esc_html( $p['price'] ? uvasara_rupiah( $p['price'] ) : __( 'Gratis', 'uvasara' ) ); ?></p>
+					<p class="package__price">
+						<?php if ( $pr && $pr['akhir'] < $pr['normal'] ) : ?><s class="package__was"><span class="screen-reader-text"><?php esc_html_e( 'Harga normal', 'uvasara' ); ?></span> <?php echo esc_html( uvasara_rupiah( $pr['normal'] ) ); ?></s><?php endif; ?>
+						<?php echo esc_html( $p['price'] ? uvasara_rupiah( $pr ? $pr['akhir'] : $p['price'] ) : __( 'Gratis', 'uvasara' ) ); ?>
+					</p>
+					<?php if ( $pr && $pr['akhir'] < $pr['normal'] ) : ?><p class="package__promo"><?php echo esc_html( $pr['nama'] ); ?></p><?php endif; ?>
 					<?php if ( $p['text'] ) : ?>
 						<p class="package__text"><?php echo esc_html( $p['text'] ); ?></p>
 					<?php endif; ?>

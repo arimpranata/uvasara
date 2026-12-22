@@ -18,8 +18,15 @@ class UDB_Frontend {
 			return;
 		}
 		$post_id = get_queried_object_id();
+		$payload = UDB_Schema::payload( $post_id );
+		// Bagian yang tidak ditampilkan (rekening, foto) tidak ikut dicetak di sumber halaman.
+		foreach ( array( 'hadiah', 'slide' ) as $part ) {
+			if ( isset( $payload[ $part ] ) && ( empty( $payload[ $part ]['show'] ) || ! UDB_Tamu::lengkap( $post_id ) ) ) {
+				$payload[ $part ] = array( 'show' => false );
+			}
+		}
 		self::render(
-			UDB_Schema::payload( $post_id ),
+			$payload,
 			array(
 				'url'    => get_permalink( $post_id ),
 				'locked' => post_password_required( $post_id ),

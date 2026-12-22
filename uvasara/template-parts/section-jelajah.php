@@ -11,7 +11,7 @@ $jl_img = static function ( $type, $fallback ) {
 };
 $links = array(
 	array( 'film', __( 'Fitur lengkap', 'uvasara' ), __( 'Penjelasan detail undangan, Kamera Tamu, editor, dan privasi.', 'uvasara' ), uvasara_fitur_url(), uvasara_img( 'ragam-bali' ) ),
-	array( 'check', __( 'Harga & paket', 'uvasara' ), __( 'Pratinjau gratis, lalu pilih Silver, Gold, atau Titanium.', 'uvasara' ), uvasara_harga_url(), $jl_img( 'ulang-tahun', 'ragam-modern' ) ),
+	array( 'check', __( 'Harga & paket', 'uvasara' ), __( 'Pratinjau gratis, lalu pilih paket Bronze sampai Titanium.', 'uvasara' ), uvasara_harga_url(), $jl_img( 'ulang-tahun', 'ragam-modern' ) ),
 	array( 'list', __( 'RAB Pernikahan & Wariga', 'uvasara' ), __( 'Anggaran pawiwahan, vendor, dan kalender hari baik Bali.', 'uvasara' ), uvasara_fitur_url() . '#rencana-biaya', $jl_img( 'wiwaha', 'ragam-agung' ) ),
 	array( 'users', __( 'Cara kerja & tanya jawab', 'uvasara' ), __( 'Tiga langkah dari undangan sampai foto tamu.', 'uvasara' ), uvasara_fitur_url() . '#cara-kerja', $jl_img( 'otonan', 'ragam-taman' ) ),
 );

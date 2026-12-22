@@ -39,7 +39,11 @@ $udb_heads = array(
 	<?php wp_nonce_field( 'udb_bayar', '_udbnonce' ); ?>
 	<div class="pt-plans">
 		<?php foreach ( $udb_vars['options'] as $udb_key => $udb_price ) : ?>
-			<?php $udb_p = $udb_all[ $udb_key ]; ?>
+				<?php
+				$udb_p  = $udb_all[ $udb_key ];
+				$udb_pr = UDB_Promo::best( $udb_key, $udb_jenis, $udb_price );
+				$udb_price = (int) $udb_price - ( $udb_pr ? $udb_pr['diskon'] : 0 );
+				?>
 			<label class="pt-plan<?php echo ! empty( $udb_p['unggulan'] ) ? ' is-featured' : ''; ?>">
 				<input type="radio" name="paket" value="<?php echo esc_attr( $udb_key ); ?>" <?php checked( $udb_vars['selected'], $udb_key ); ?> required>
 				<span class="pt-plan__name"><?php echo esc_html( $udb_p['nama'] ); ?></span>
@@ -47,7 +51,8 @@ $udb_heads = array(
 				<?php if ( (int) $udb_price !== (int) $udb_p['harga'] ) : ?>
 					<span class="pt-plan__was"><?php echo esc_html( UDB_Paket::rupiah( $udb_p['harga'] ) ); ?></span>
 				<?php endif; ?>
-				<span class="pt-plan__text"><?php echo esc_html( $udb_p['ringkas'] ); ?></span>
+					<?php if ( $udb_pr ) : ?><span class="pt-plan__promo"><?php echo esc_html( sprintf( __( '%1$s −%2$s', 'undangan-digital-bali' ), $udb_pr['promo']['nama'], UDB_Promo::describe( $udb_pr['promo'] ) ) ); ?></span><?php endif; ?>
+					<span class="pt-plan__text"><?php echo esc_html( $udb_p['ringkas'] ); ?></span>
 				<ul>
 					<?php foreach ( $udb_p['poin'] as $udb_poin ) : ?>
 						<li><?php echo esc_html( $udb_poin ); ?></li>

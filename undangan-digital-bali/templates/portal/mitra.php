@@ -31,8 +31,8 @@ $udb_bank_fields = function () use ( $udb_v ) {
 <section class="pt-hero">
 	<div>
 		<p class="pt-kicker"><?php esc_html_e( 'Program Reseller', 'undangan-digital-bali' ); ?></p>
-		<h1 class="pt-h1"><?php echo esc_html( sprintf( __( 'Dapatkan %d%% dari setiap pembayaran', 'undangan-digital-bali' ), $udb_rate ) ); ?></h1>
-		<p class="pt-lead"><?php esc_html_e( 'Jual undangan Uvasara ke klien Anda atau bagikan tautan Anda. Anda mendapat komisi dari setiap pembayaran paket dan add-on oleh orang yang mendaftar lewat tautan itu, juga dari pesanan yang Anda bayar sendiri untuk klien.', 'undangan-digital-bali' ); ?></p>
+		<h1 class="pt-h1"><?php echo esc_html( sprintf( __( 'Dapatkan komisi %d%%', 'undangan-digital-bali' ), $udb_rate ) ); ?></h1>
+		<p class="pt-lead"><?php esc_html_e( 'Jual undangan Uvasara ke klien Anda atau bagikan tautan Anda. Anda mendapat komisi dari setiap pembayaran paket dan add-on oleh orang yang mendaftar lewat tautan itu, juga dari pesanan yang Anda bayar sendiri untuk klien.', 'undangan-digital-bali' ); ?> <?php if ( UDB_Mitra::excluded() ) { echo esc_html( sprintf( __( 'Paket %s tidak menghasilkan komisi.', 'undangan-digital-bali' ), UDB_Mitra::excluded() ) ); } ?></p>
 	</div>
 </section>
 
@@ -118,7 +118,7 @@ $udb_bank_fields = function () use ( $udb_v ) {
 				<details class="pt-pdp__details">
 					<summary><?php esc_html_e( 'Ketentuan reseller & rincian pemrosesan data pribadi', 'undangan-digital-bali' ); ?></summary>
 					<ul>
-						<li><?php echo esc_html( sprintf( __( 'Komisi %d%% dari nilai setiap pembayaran yang terverifikasi lunas, dari pengguna yang mendaftar lewat tautan atau kode Anda, dan dari pesanan yang Anda bayar sendiri. Pesanan yang dibatalkan tidak menghasilkan komisi.', 'undangan-digital-bali' ), $udb_rate ) ); ?></li>
+						<li><?php echo esc_html( sprintf( __( 'Komisi %d%% dari nilai setiap pembayaran yang terverifikasi lunas, dari pengguna yang mendaftar lewat tautan atau kode Anda, dan dari pesanan yang Anda bayar sendiri. Pesanan yang dibatalkan tidak menghasilkan komisi.', 'undangan-digital-bali' ), $udb_rate ) ); ?> <?php if ( UDB_Mitra::excluded() ) { echo esc_html( sprintf( __( 'Paket %s tidak menghasilkan komisi.', 'undangan-digital-bali' ), UDB_Mitra::excluded() ) ); } ?></li>
 						<li><?php esc_html_e( 'Komisi ditransfer admin ke rekening Anda; statusnya berubah menjadi Dibayar di halaman ini.', 'undangan-digital-bali' ); ?></li>
 						<li><?php esc_html_e( 'Dasar pemrosesan: perjanjian reseller dan persetujuan Anda untuk data keuangan (UU 27/2022 Pasal 20).', 'undangan-digital-bali' ); ?></li>
 						<li><?php esc_html_e( 'Data: nama bank, nomor dan nama pemilik rekening, WhatsApp (opsional), kode reseller, jumlah kunjungan dan pendaftar, serta riwayat komisi.', 'undangan-digital-bali' ); ?></li>

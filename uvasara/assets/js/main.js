@@ -36,15 +36,15 @@
 
 	/* Hitung mundur promo */
 	var promo = $('[data-promo]');
-	if (promo) {
-		var end = Number(cfg.promoEnd) || 0;
+	if (promo && Number(cfg.promoEnd)) {
+		var end = Number(cfg.promoEnd);
 		var timer = $('[data-promo-timer]', promo);
 		var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 		var tick = function () {
 			var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
 			if (!left) { promo.hidden = true; return; }
-			var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
-			timer.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+			var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+			timer.textContent = (d ? d + ' hari ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
 		};
 		tick();
 		setInterval(tick, 1000);

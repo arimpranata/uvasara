@@ -18,9 +18,10 @@ $cta  = ! isset( $args['cta'] ) || $args['cta'];
 		array( __( 'Publikasi dengan tautan sendiri', 'uvasara' ), 'publish' ),
 		array( __( 'Tautan personal per tamu (?kepada=)', 'uvasara' ), 'publish' ),
 		array( __( 'RSVP, buku tamu & ucapan', 'uvasara' ), 'publish' ),
-		array( __( 'Amplop digital / QRIS', 'uvasara' ), 'publish' ),
-		array( __( 'Pelacakan siapa yang membuka undangan', 'uvasara' ), 'publish' ),
-		array( __( 'Musik, peta, hitung mundur, galeri slide', 'uvasara' ), 'publish' ),
+		array( __( 'Musik, peta & hitung mundur', 'uvasara' ), 'publish' ),
+		array( __( 'Amplop digital / QRIS', 'uvasara' ), 'lengkap' ),
+		array( __( 'Pelacakan siapa yang membuka undangan', 'uvasara' ), 'lengkap' ),
+		array( __( 'Galeri foto slide', 'uvasara' ), 'lengkap' ),
 		array( __( 'Kamera Tamu lewat QR & galeri foto tamu', 'uvasara' ), 'kamera' ),
 		array( __( 'Unduh semua foto tamu (.zip)', 'uvasara' ), 'kamera' ),
 		array( __( 'Pengisian undangan oleh tim + 1x revisi', 'uvasara' ), 'bantuan' ),
@@ -39,13 +40,16 @@ $cta  = ! isset( $args['cta'] ) || $args['cta'];
 			<div class="reveal banding-wrap">
 				<table class="banding banding--paket">
 					<thead><tr><th scope="col"><?php esc_html_e( 'Fitur', 'uvasara' ); ?></th>
-						<?php foreach ( $paket as $p ) : ?><th scope="col"><?php echo esc_html( $p['nama'] ); ?><small><?php echo esc_html( UDB_Paket::rupiah( $p['harga'] ) ); ?></small></th><?php endforeach; ?>
+						<?php foreach ( $paket as $k => $p ) : ?><th scope="col"><?php echo esc_html( $p['nama'] ); ?><small><?php echo (int) $p['harga'] ? uvasara_paket_price_html( $k ) : esc_html( UDB_Paket::rupiah( 0 ) ); // phpcs:ignore ?></small></th><?php endforeach; ?>
 					</tr></thead>
 					<tbody>
 						<?php foreach ( $rows as $r ) : ?>
 							<tr><th scope="row"><?php echo esc_html( $r[0] ); ?></th>
 								<?php foreach ( $paket as $p ) : ?>
-									<?php $on = null === $r[1] || ! empty( $p['fitur'][ $r[1] ] ); ?>
+									<?php
+									$f  = $p['fitur'];
+									$on = null === $r[1] || ( 'lengkap' === $r[1] ? ! empty( $f['publish'] ) && ( ! isset( $f['lengkap'] ) || $f['lengkap'] ) : ! empty( $f[ $r[1] ] ) );
+									?>
 									<td class="<?php echo $on ? 'is-yes' : ''; ?>"><?php echo $on ? uvasara_icon( 'check' ) . '<span class="screen-reader-text">' . esc_html__( 'Ada', 'uvasara' ) . '</span>' : '–'; // phpcs:ignore ?></td>
 								<?php endforeach; ?>
 							</tr>

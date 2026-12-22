@@ -4,7 +4,7 @@ Tags: undangan, invitation, wedding, rsvp, bali
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.10.2
+Stable tag: 2.11.0
 License: GPLv2 or later
 
 Undangan digital dengan sampul amplop beranimasi dan portal pengguna lengkap.
@@ -90,6 +90,14 @@ graduation 267885, reuni 6954047, grand-opening 3321793, product-launching 29708
 ulang-tahun 27176732, rapat 1181406, wiwaha 18258610 (https://www.pexels.com/photo/<nomor>/).
 
 == Changelog ==
+= 2.11.0 =
+* Paket baru Bronze Rp99.000 (harga bisa diubah di Pengaturan), tanpa komisi mitra. Berisi publikasi, RSVP, buku tamu, tautan personal, musik, peta, dan hitung mundur. Amplop digital, galeri slide, dan pantauan kunjungan mulai paket Silver.
+* Promo otomatis (Undangan → Promo): diskon persen atau nominal tanpa kode, terjadwal, per paket dan jenis pesanan, dengan harga coret. Rancangan promo Galungan & Kuningan sudah disiapkan dan belum aktif.
+* Promo dan voucher: bisa diatur boleh digabung; bila tidak, pembeli mendapat potongan yang lebih besar.
+* Leads B2B (Undangan → Leads B2B): formulir kerja sama untuk WO, EO, dan usaha lain, status, jadwal tindak lanjut, catatan, WhatsApp dengan templat pesan, pencarian Google Maps, serta impor dan ekspor CSV.
+* Pembaruan dari GitHub kini mencakup semua paket Uvasara yang terpasang, dengan ringkasan versi di Dasbor.
+* Privasi: rekening amplop digital dan foto galeri yang tidak ditampilkan tidak lagi ikut di sumber halaman undangan.
+
 = 2.10.2 =
 * Pembaruan otomatis dari GitHub (arimpranata/uvasara): versi baru muncul di Dasbor → Pembaruan dan bisa dipasang dengan satu klik.
 

@@ -203,6 +203,11 @@ class UDB_Tamu {
 		return false;
 	}
 
+	/** Amplop digital, galeri slide, dan pantauan kunjungan: mulai paket Silver (atau contoh & pratinjau). */
+	public static function lengkap( $id ) {
+		return ! $id || UDB_Paket::allows( $id, 'lengkap' );
+	}
+
 	private static function public_invitation( $id ) {
 		return UDB_POST_TYPE === get_post_type( $id ) && 'publish' === get_post_status( $id ) && ! post_password_required( $id );
 	}
@@ -289,6 +294,9 @@ class UDB_Tamu {
 		global $wpdb;
 		$id   = (int) $req['id'];
 		$nama = mb_substr( trim( sanitize_text_field( (string) $req->get_param( 'nama' ) ) ), 0, 80 );
+		if ( ! self::lengkap( $id ) ) {
+			return array( 'ok' => true ); // Paket tanpa pantauan: kunjungan tidak dicatat.
+		}
 		if ( self::rate_limited( 'buka' . $id . $nama, 20, HOUR_IN_SECONDS ) ) {
 			return array( 'ok' => true );
 		}
@@ -381,7 +389,9 @@ class UDB_Tamu {
 			<h4 class="udb-subtitle"><?php esc_html_e( 'Siapa yang sudah membuka undangan', 'undangan-digital-bali' ); ?>
 				<?php if ( $visits ) : ?><button type="button" class="pt-link" data-udb-csv="visits"><?php esc_html_e( 'Unduh CSV', 'undangan-digital-bali' ); ?></button><?php endif; ?></h4>
 			<p class="udb-help"><?php esc_html_e( 'Tercatat dari tautan personal (?kepada=Nama) di tab Tamu & Link. Kunjungan tanpa nama digabung sebagai "Tautan umum".', 'undangan-digital-bali' ); ?></p>
-			<?php if ( ! $visits ) : ?>
+			<?php if ( ! self::lengkap( $post->ID ) ) : ?>
+				<p class="udb-empty"><?php esc_html_e( 'Pantauan kunjungan tersedia mulai paket Silver.', 'undangan-digital-bali' ); ?> <a href="<?php echo esc_url( UDB_Paket::upgrade_url( $post->ID, 'silver' ) ); ?>"><?php esc_html_e( 'Naik paket', 'undangan-digital-bali' ); ?></a></p>
+			<?php elseif ( ! $visits ) : ?>
 				<p class="udb-empty"><?php esc_html_e( 'Belum ada yang membuka tautan.', 'undangan-digital-bali' ); ?></p>
 			<?php else : ?>
 				<div class="udb-table-wrap"><table class="udb-table" data-table="visits">
@@ -484,7 +494,7 @@ class UDB_Tamu {
 			$title = __( 'Galeri', 'undangan-digital-bali' );
 		} else {
 			$conf = $data['slide'] ?? array();
-			if ( empty( $conf['show'] ) ) {
+			if ( empty( $conf['show'] ) || ! self::lengkap( $id ) ) {
 				return;
 			}
 			foreach ( (array) ( $conf['items'] ?? array() ) as $it ) {
@@ -538,7 +548,7 @@ class UDB_Tamu {
 			$wishes = array_map( array( __CLASS__, 'public_wish' ), array_slice( self::rsvp_rows( $id, true ), 0, 50 ) );
 		}
 		$show_rsvp   = ! empty( $rsvp['show'] );
-		$show_hadiah = ! empty( $hadiah['show'] ) && ( ! empty( $hadiah['accounts'] ) || ! empty( $hadiah['qris'] ) );
+		$show_hadiah = self::lengkap( $id ) && ! empty( $hadiah['show'] ) && ( ! empty( $hadiah['accounts'] ) || ! empty( $hadiah['qris'] ) );
 		$param       = isset( $_GET['kepada'] ) ? sanitize_text_field( wp_unslash( $_GET['kepada'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$privacy     = get_privacy_policy_url();
 		echo self::assets(); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -609,7 +619,7 @@ class UDB_Tamu {
 				</section>
 			<?php endif; ?>
 
-			<?php if ( ! $demo ) : ?>
+			<?php if ( ! $demo && self::lengkap( $id ) ) : ?>
 				<p class="udb-x__fine"><?php esc_html_e( 'Pengundang dapat melihat kapan undangan ini dibuka melalui tautan Anda.', 'undangan-digital-bali' ); ?></p>
 			<?php endif; ?>
 		</div>

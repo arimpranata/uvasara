@@ -22,6 +22,13 @@ function uvasara_mitra_join_url() {
 	return class_exists( 'UDB_Portal' ) ? UDB_Portal::url( 'mitra' ) : uvasara_mitra_url();
 }
 
+/** Kalimat pengecualian komisi, mis. " Paket Bronze tidak menghasilkan komisi." */
+function uvasara_mitra_exclude_text() {
+	$x = method_exists( 'UDB_Mitra', 'excluded' ) ? UDB_Mitra::excluded() : '';
+	/* translators: %s: package names */
+	return $x ? ' ' . sprintf( __( 'Paket %s tidak menghasilkan komisi.', 'uvasara' ), $x ) : '';
+}
+
 /* Buat halaman Mitra sekali. */
 add_action( 'admin_init', function () {
 	if ( get_option( 'uvasara_mitra_page_v1' ) || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {

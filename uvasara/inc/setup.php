@@ -36,7 +36,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	wp_enqueue_script( 'uvasara-main', UVASARA_URI . '/assets/js/main.js', array(), UVASARA_VERSION . '.' . filemtime( UVASARA_DIR . '/assets/js/main.js' ), true );
 	wp_localize_script( 'uvasara-main', 'UVASARA', array(
-		'promoEnd'   => uvasara_promo_end_timestamp(),
+		'promoEnd'   => ( $uvasara_bar = uvasara_promo_bar() ) ? $uvasara_bar['end'] : 0,
 		'gaId'       => uvasara_opt( 'ga_id' ),
 	) );
 
@@ -52,7 +52,7 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 add_filter( 'body_class', function ( $classes ) {
-	if ( uvasara_opt( 'promo_enabled' ) ) {
+	if ( uvasara_promo_bar() ) {
 		$classes[] = 'has-promo';
 	}
 	return $classes;

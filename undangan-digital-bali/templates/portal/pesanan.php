@@ -83,8 +83,13 @@ $udb_priv  = get_privacy_policy_url();
 		<section class="pt-pay__card">
 			<h2><?php esc_html_e( '1. Transfer', 'undangan-digital-bali' ); ?></h2>
 			<dl class="pt-pay__rows">
-				<?php if ( (int) $udb_o->diskon > 0 ) : ?>
+				<?php if ( (int) $udb_o->diskon > 0 || (int) $udb_o->promo_diskon > 0 ) : ?>
 					<div><dt><?php esc_html_e( 'Harga', 'undangan-digital-bali' ); ?></dt><dd><s><?php echo esc_html( UDB_Paket::rupiah( $udb_o->harga ) ); ?></s></dd></div>
+				<?php endif; ?>
+				<?php if ( (int) $udb_o->promo_diskon > 0 ) : ?>
+					<div><dt><?php echo esc_html( $udb_o->promo ); ?></dt><dd class="pt-pay__disc">−<?php echo esc_html( UDB_Paket::rupiah( $udb_o->promo_diskon ) ); ?></dd></div>
+				<?php endif; ?>
+				<?php if ( (int) $udb_o->diskon > 0 ) : ?>
 					<div><dt><?php echo esc_html( sprintf( __( 'Voucher %s', 'undangan-digital-bali' ), $udb_o->voucher ) ); ?></dt><dd class="pt-pay__disc">−<?php echo esc_html( UDB_Paket::rupiah( $udb_o->diskon ) ); ?></dd></div>
 				<?php endif; ?>
 				<div><dt><?php esc_html_e( 'Jumlah', 'undangan-digital-bali' ); ?></dt><dd><strong class="pt-pay__amount"><?php echo esc_html( UDB_Paket::rupiah( $udb_o->jumlah ) ); ?></strong> <button type="button" class="pt-link" data-copy="<?php echo esc_attr( $udb_o->jumlah ); ?>"><?php esc_html_e( 'Salin', 'undangan-digital-bali' ); ?></button></dd></div>
@@ -93,6 +98,9 @@ $udb_priv  = get_privacy_policy_url();
 				<div><dt><?php esc_html_e( 'Atas nama', 'undangan-digital-bali' ); ?></dt><dd><?php echo esc_html( $udb_bank['nama'] ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'Berita transfer', 'undangan-digital-bali' ); ?></dt><dd><strong><?php echo esc_html( $udb_o->kode ); ?></strong> <button type="button" class="pt-link" data-copy="<?php echo esc_attr( $udb_o->kode ); ?>"><?php esc_html_e( 'Salin', 'undangan-digital-bali' ); ?></button></dd></div>
 			</dl>
+			<?php if ( (int) $udb_o->promo_diskon > 0 && $udb_o->promo_akhir ) : ?>
+				<p class="pt-hint"><?php echo esc_html( sprintf( __( 'Harga promo berlaku untuk transfer sampai %s.', 'undangan-digital-bali' ), UDB_Types::date_id( get_date_from_gmt( $udb_o->promo_akhir, 'Y-m-d' ), false ) ) ); ?></p>
+			<?php endif; ?>
 			<p class="pt-hint"><?php esc_html_e( 'Transfer sesuai jumlah di atas dan tulis kode pesanan di berita transfer agar cepat kami cocokkan.', 'undangan-digital-bali' ); ?></p>
 			<?php if ( class_exists( 'UDB_Voucher' ) ) : ?>
 				<form method="post" class="pt-voucher">

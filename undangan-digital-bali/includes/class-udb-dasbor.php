@@ -24,7 +24,7 @@ class UDB_Dasbor {
 	/** Gaya dasbor juga dipakai halaman Pesanan, Reseller, dan Voucher. */
 	public static function assets() {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		if ( in_array( $page, array( self::SLUG, 'udb-mitra', 'udb-pesanan', 'udb-voucher' ), true ) ) {
+		if ( in_array( $page, array( self::SLUG, 'udb-mitra', 'udb-pesanan', 'udb-voucher', 'udb-promo', 'udb-leads' ), true ) ) {
 			wp_enqueue_style( 'udb-dasbor', UDB_URL . 'assets/admin/dasbor.css', array(), UDB_VERSION . '.' . filemtime( UDB_DIR . 'assets/admin/dasbor.css' ) );
 		}
 	}
@@ -275,7 +275,7 @@ class UDB_Dasbor {
 		$t    = UDB_Bayar::table();
 		$date = 'COALESCE(diputus, dibuat)';
 		// phpcs:disable WordPress.DB
-		$cur  = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) n, COALESCE(SUM(jumlah),0) s, COALESCE(SUM(diskon),0) d FROM $t WHERE status = 'lunas' AND $date >= %s", $r['from'] ) );
+		$cur  = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) n, COALESCE(SUM(jumlah),0) s, COALESCE(SUM(diskon),0) d, COALESCE(SUM(promo_diskon),0) p FROM $t WHERE status = 'lunas' AND $date >= %s", $r['from'] ) );
 		$prev = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) n, COALESCE(SUM(jumlah),0) s FROM $t WHERE status = 'lunas' AND $date >= %s AND $date < %s", $r['prev_from'], $r['from'] ) );
 		$made = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE dibuat >= %s", $r['from'] ) );
 		$made_paid = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE dibuat >= %s AND status = 'lunas'", $r['from'] ) );
@@ -301,7 +301,7 @@ class UDB_Dasbor {
 			self::kpi( __( 'Konversi pembayaran', 'undangan-digital-bali' ), esc_html( $conv . '%' ), esc_html( sprintf( __( '%1$d dari %2$d pesanan dibuat', 'undangan-digital-bali' ), $made_paid, $made ) ) );
 			self::kpi( __( 'Menunggu verifikasi', 'undangan-digital-bali' ), esc_html( number_format_i18n( (int) $wait->n ) ), esc_html( self::rp( $wait->s ) ), (int) $wait->n ? 'warn' : '' );
 			self::kpi( __( 'Belum dibayar', 'undangan-digital-bali' ), esc_html( number_format_i18n( (int) $open->n ) ), esc_html( self::rp( $open->s ) ) );
-			self::kpi( __( 'Diskon voucher', 'undangan-digital-bali' ), esc_html( self::rp( $cur->d ) ), esc_html__( 'dari pesanan lunas', 'undangan-digital-bali' ) );
+			self::kpi( __( 'Diskon diberikan', 'undangan-digital-bali' ), esc_html( self::rp( $cur->d + $cur->p ) ), esc_html( sprintf( __( 'promo %1$s · voucher %2$s', 'undangan-digital-bali' ), self::rp( $cur->p ), self::rp( $cur->d ) ) ) );
 			?>
 		</div>
 		<div class="udb-dgrid udb-dgrid--2-1">

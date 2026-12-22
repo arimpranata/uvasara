@@ -25,6 +25,7 @@ class UDB_Settings {
 			'slug'                 => 'undangan',
 			'portal_slug'          => 'akun',
 			'max_per_user'         => 0,
+			'harga_bronze'         => 99000,
 			'harga_silver'         => 299000,
 			'harga_gold'           => 599000,
 			'harga_titanium'       => 1500000,
@@ -96,7 +97,7 @@ class UDB_Settings {
 			$out['portal_slug'] = 'akun';
 		}
 		$out['max_per_user']   = max( 0, absint( $in['max_per_user'] ?? 0 ) );
-		foreach ( array( 'harga_silver', 'harga_gold', 'harga_titanium' ) as $f ) {
+		foreach ( array( 'harga_bronze', 'harga_silver', 'harga_gold', 'harga_titanium' ) as $f ) {
 			$out[ $f ] = absint( preg_replace( '/\D/', '', (string) ( $in[ $f ] ?? '' ) ) );
 		}
 		foreach ( array( 'bank_nama', 'bank_atas_nama' ) as $f ) {
@@ -198,10 +199,10 @@ class UDB_Settings {
 						<p class="description"><?php esc_html_e( '0 = tanpa batas.', 'undangan-digital-bali' ); ?></p></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Harga paket (Rp)', 'undangan-digital-bali' ); ?></th>
 						<td>
-							<?php foreach ( array( 'harga_silver' => 'Silver', 'harga_gold' => 'Gold', 'harga_titanium' => 'Titanium' ) as $udb_f => $udb_n ) : ?>
+							<?php foreach ( array( 'harga_bronze' => 'Bronze', 'harga_silver' => 'Silver', 'harga_gold' => 'Gold', 'harga_titanium' => 'Titanium' ) as $udb_f => $udb_n ) : ?>
 								<label style="display:inline-block;margin-right:14px"><?php echo esc_html( $udb_n ); ?> <input name="<?php echo esc_attr( self::OPTION ); ?>[<?php echo esc_attr( $udb_f ); ?>]" type="number" min="0" step="1000" style="width:120px" value="<?php echo esc_attr( $s[ $udb_f ] ); ?>"></label>
 							<?php endforeach; ?>
-							<p class="description"><?php esc_html_e( 'Pratinjau selalu gratis. Silver membuka publikasi, Gold menambah Kamera Tamu, Titanium menambah bantuan tim. Atur paket tiap undangan di editor portal setelah pembayaran diterima.', 'undangan-digital-bali' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Pratinjau selalu gratis. Bronze membuka publikasi (tanpa komisi mitra), Silver menambah amplop digital, galeri slide, dan pantauan kunjungan, Gold menambah Kamera Tamu, Titanium menambah bantuan tim. Atur paket tiap undangan di editor portal setelah pembayaran diterima.', 'undangan-digital-bali' ); ?></p>
 						</td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Mesin pencari', 'undangan-digital-bali' ); ?></th>
 						<td><?php self::flag( 'noindex', $s['noindex'], __( 'Sembunyikan undangan dari Google (noindex)', 'undangan-digital-bali' ) ); ?></td></tr>
@@ -222,7 +223,7 @@ class UDB_Settings {
 						<p class="description"><?php esc_html_e( 'Satu paket = satu undangan. Undangan berikutnya (add-on) dibayar seharga paket dikurangi persentase ini. Contoh: diskon 30% → Gold Rp599.000 menjadi Rp419.300.', 'undangan-digital-bali' ); ?></p></td></tr>
 					<tr><th scope="row"><?php esc_html_e( 'Komisi mitra', 'undangan-digital-bali' ); ?></th>
 						<td><input name="<?php echo esc_attr( self::OPTION ); ?>[persen_komisi]" type="number" min="0" max="100" class="small-text" value="<?php echo esc_attr( $s['persen_komisi'] ); ?>"> %
-						<p class="description"><?php esc_html_e( 'Dari setiap pembayaran lunas oleh pengguna yang dirujuk reseller, dan dari pesanan reseller sendiri.', 'undangan-digital-bali' ); ?></p></td></tr>
+						<p class="description"><?php esc_html_e( 'Dari setiap pembayaran lunas oleh pengguna yang dirujuk reseller, dan dari pesanan reseller sendiri. Paket Bronze tidak menghasilkan komisi.', 'undangan-digital-bali' ); ?></p></td></tr>
 				</table>
 
 				<h2><?php esc_html_e( 'Masuk dengan Google', 'undangan-digital-bali' ); ?></h2>
